@@ -1,0 +1,7 @@
+@use "../abstracts" as *;
+
+.filters { display: grid; gap: sp(4); grid-template-columns: 1fr; margin-bottom: sp(10); align-items: end;
+  @include up(tablet) { grid-template-columns: 2fr 1fr 1fr auto; } }
+.result-count { font-size: $fs-sm; color: $ink-3; margin-bottom: sp(6); }
+.empty-state { padding: sp(16) sp(6); text-align: center; border: 1px solid $line; border-radius: $radius-card; background: $white;
+  display: flex; flex-direction: column; align-items: center; gap: sp(4); }

@@ -1,0 +1,50 @@
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="announce">December's city is revealed: Savannah, Georgia. Order by Dec 15 to get it. <a href="{{root}}cities/savannah.html">See the box</a></div>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-primary" aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="{{root}}plans.html" data-nav="plans">Plans</a></li>
+        <li><a href="{{root}}cities.html" data-nav="cities">Cities</a></li>
+        <li><a href="{{root}}makers.html" data-nav="makers">Makers</a></li>
+        <li><a href="{{root}}about.html" data-nav="about">About</a></li>
+      </ul>
+    </nav>
+    <a class="site-header__brand" href="{{root}}index.html">Marlowby</a>
+    <div class="site-header__actions">
+      <button class="icon-btn search-open" type="button" aria-label="Search the site" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <a class="btn btn--dark btn--sm" href="{{root}}plans.html">Subscribe</a>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="mobile-menu__top">
+      <span class="site-header__brand">Marlowby</span>
+      <button class="icon-btn menu-close" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <ul class="nav-list">
+      <li><a href="{{root}}index.html" data-nav="home">Home</a></li>
+      <li><a href="{{root}}plans.html" data-nav="plans">Plans</a></li>
+      <li><a href="{{root}}cities.html" data-nav="cities">Cities</a></li>
+      <li><a href="{{root}}makers.html" data-nav="makers">Makers</a></li>
+      <li><a href="{{root}}about.html" data-nav="about">About</a></li>
+    </ul>
+    <a class="btn btn--dark" href="{{root}}plans.html">Subscribe</a>
+  </div>
+</header>
+<dialog class="search-dialog" aria-label="Search Marlowby" data-root="{{root}}">
+  <div class="search-dialog__top">
+    <label class="visually-hidden" for="site-search">Search cities, makers and products</label>
+    <input id="site-search" type="search" placeholder="Search cities, makers, products" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <button class="icon-btn search-close" type="button" aria-label="Close search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="search-dialog__results" id="search-results" role="listbox" aria-label="Results"></div>
+</dialog>

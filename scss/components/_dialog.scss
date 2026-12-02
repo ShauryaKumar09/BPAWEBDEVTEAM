@@ -1,0 +1,17 @@
+@use "../abstracts" as *;
+
+.search-dialog {
+  width: min(640px, calc(100% - 32px)); max-height: min(80vh, 720px); margin: 10vh auto auto; padding: 0;
+  border: 1px solid $line; border-radius: $radius-card; background: $paper; color: $ink;
+  box-shadow: 0 24px 60px rgba(20, 26, 22, .22);
+  &::backdrop { background: rgba(20, 26, 22, .45); }
+  &__top { display: flex; gap: sp(2); align-items: center; padding: sp(3) sp(3) sp(3) sp(5); border-bottom: 1px solid $line; }
+  input { flex: 1; min-height: 48px; border: 0; background: transparent; font-size: $fs-md; &:focus-visible { outline: none; } }
+  &__results { overflow: auto; max-height: calc(min(80vh, 720px) - 74px); padding: sp(3) sp(3) sp(5); }
+  h3 { font-size: $fs-xs; color: $ink-3; font-weight: 600; padding: sp(4) sp(3) sp(2); }
+  ul { display: flex; flex-direction: column; }
+  a { display: flex; flex-direction: column; padding: sp(3); border-radius: 10px; text-decoration: none; min-height: 44px;
+    span { font-size: $fs-sm; color: $ink-3; }
+    &:hover, &[aria-selected="true"] { background: $sand; color: $ink; } }
+  &__empty { padding: sp(6) sp(3); color: $ink-2; a { display: inline; padding: 0; text-decoration: underline; } }
+}

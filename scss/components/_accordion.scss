@@ -1,0 +1,12 @@
+@use "../abstracts" as *;
+
+.accordion {
+  details { border-top: 1px solid $line; padding-block: sp(6); &:last-child { border-bottom: 1px solid $line; } }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: sp(6);
+    font-size: $fs-md; font-weight: 600; min-height: 44px;
+    &::-webkit-details-marker { display: none; }
+    &::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 1.5px solid $forest; border-bottom: 1.5px solid $forest; transform: rotate(45deg); transition: transform $dur $ease; }
+    &:hover { color: $rust; } }
+  details[open] summary::after { transform: rotate(-135deg); }
+  details p { margin-top: sp(4); color: $ink-2; }
+}

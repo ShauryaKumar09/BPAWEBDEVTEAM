@@ -1,0 +1,52 @@
+<section class="newsletter" aria-labelledby="nl-title">
+  <div class="wrap newsletter__inner">
+    <h2 id="nl-title">Be the first to know where we're going next</h2>
+    <p>One email a month, when the next city is revealed.</p>
+    <form class="newsletter-form" novalidate>
+      <div class="field-row">
+        <label class="visually-hidden" for="nl-email">Email address</label>
+        <input id="nl-email" name="email" type="email" placeholder="Email address" autocomplete="email" required aria-describedby="nl-error">
+        <button class="btn btn--light" type="submit">Sign up</button>
+      </div>
+      <p class="field-error" id="nl-error" hidden></p>
+    </form>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div>
+      <p class="site-footer__brand">Marlowby</p>
+      <p>A subscription box of local goods and stories from a different American city every month.</p>
+    </div>
+    <nav aria-label="Shop">
+      <p class="site-footer__head">Shop</p>
+      <ul class="footer-list">
+        <li><a href="{{root}}plans.html">Plans</a></li>
+        <li><a href="{{root}}signup.html">Sign up</a></li>
+        <li><a href="{{root}}cities.html">Past cities</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Company">
+      <p class="site-footer__head">Company</p>
+      <ul class="footer-list">
+        <li><a href="{{root}}about.html">Our mission</a></li>
+        <li><a href="{{root}}makers.html">Makers</a></li>
+        <li><a href="{{root}}index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Project">
+      <p class="site-footer__head">Project</p>
+      <ul class="footer-list">
+        <li><a href="{{root}}works-cited.html">Works Cited</a></li>
+        <li><a href="{{root}}ai-usage.html">AI usage</a></li>
+        <li><a href="{{root}}about.html#fictional">About this project</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap site-footer__base">
+    <span>© 2027 Marlowby, a BPA Website Design project. Businesses, people and prices are fictional.</span>
+    <span>Photography: Unsplash contributors, credited in <a href="{{root}}works-cited.html">Works Cited</a></span>
+  </div>
+</footer>
+<script src="{{root}}js/data.js"></script>
+<script src="{{root}}js/site.js"></script>

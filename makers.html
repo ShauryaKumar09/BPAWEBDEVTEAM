@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Makers directory · Marlowby</title>
+  <meta name="description" content="Browse and search the independent makers in every Marlowby city box, by city and by category.">
+  <meta name="theme-color" content="#1E2A23">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-nav="makers">
+<!-- chrome:header -->
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="announce">December's city is revealed: Savannah, Georgia. Order by Dec 15 to get it. <a href="cities/savannah.html">See the box</a></div>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-primary" aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="plans.html" data-nav="plans">Plans</a></li>
+        <li><a href="cities.html" data-nav="cities">Cities</a></li>
+        <li><a href="makers.html" data-nav="makers" aria-current="page">Makers</a></li>
+        <li><a href="about.html" data-nav="about">About</a></li>
+      </ul>
+    </nav>
+    <a class="site-header__brand" href="index.html">Marlowby</a>
+    <div class="site-header__actions">
+      <button class="icon-btn search-open" type="button" aria-label="Search the site" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <a class="btn btn--dark btn--sm" href="plans.html">Subscribe</a>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="mobile-menu__top">
+      <span class="site-header__brand">Marlowby</span>
+      <button class="icon-btn menu-close" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <ul class="nav-list">
+      <li><a href="index.html" data-nav="home">Home</a></li>
+      <li><a href="plans.html" data-nav="plans">Plans</a></li>
+      <li><a href="cities.html" data-nav="cities">Cities</a></li>
+      <li><a href="makers.html" data-nav="makers" aria-current="page">Makers</a></li>
+      <li><a href="about.html" data-nav="about">About</a></li>
+    </ul>
+    <a class="btn btn--dark" href="plans.html">Subscribe</a>
+  </div>
+</header>
+<dialog class="search-dialog" aria-label="Search Marlowby" data-root="">
+  <div class="search-dialog__top">
+    <label class="visually-hidden" for="site-search">Search cities, makers and products</label>
+    <input id="site-search" type="search" placeholder="Search cities, makers, products" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <button class="icon-btn search-close" type="button" aria-label="Close search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="search-dialog__results" id="search-results" role="listbox" aria-label="Results"></div>
+</dialog>
+<!-- /chrome:header -->
+
+<main id="content">
+  <header class="page-hero">
+    <div class="wrap">
+      <h1 class="rise">The makers behind every box</h1>
+      <p class="lede rise rise-2">Independent, locally owned, and making what they sell. Search by name or product, or filter by city and category.</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:56px" aria-label="Makers directory">
+    <div class="wrap">
+      <form class="filters" id="maker-filters" role="search" aria-label="Filter makers">
+        <div class="field"><label for="maker-q">Search makers</label><input id="maker-q" type="search" placeholder="Try candle, coffee or Tucson" autocomplete="off"></div>
+        <div class="field"><label for="maker-city">City</label><select id="maker-city"><option value="">All cities</option></select></div>
+        <div class="field"><label for="maker-cat">Category</label>
+          <select id="maker-cat"><option value="">All categories</option><option>Pantry</option><option>Home</option><option>Craft</option><option>Experience</option></select></div>
+        <button class="btn btn--line" type="button" id="maker-clear">Clear filters</button>
+      </form>
+      <p class="result-count" id="maker-count" role="status" aria-live="polite"></p>
+      <ul class="grid-3" id="maker-list"></ul>
+      <div class="empty-state" id="maker-empty" hidden>
+        <h2 class="h-small">No makers match those filters</h2>
+        <p class="muted">Try a different word, or clear the filters to see everyone.</p>
+      </div>
+      <noscript><p class="notice">Turn on JavaScript to browse the directory, or see the makers on each <a href="cities.html">city page</a>.</p></noscript>
+    </div>
+  </section>
+</main>
+
+<!-- chrome:footer -->
+<section class="newsletter" aria-labelledby="nl-title">
+  <div class="wrap newsletter__inner">
+    <h2 id="nl-title">Be the first to know where we're going next</h2>
+    <p>One email a month, when the next city is revealed.</p>
+    <form class="newsletter-form" novalidate>
+      <div class="field-row">
+        <label class="visually-hidden" for="nl-email">Email address</label>
+        <input id="nl-email" name="email" type="email" placeholder="Email address" autocomplete="email" required aria-describedby="nl-error">
+        <button class="btn btn--light" type="submit">Sign up</button>
+      </div>
+      <p class="field-error" id="nl-error" hidden></p>
+    </form>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div>
+      <p class="site-footer__brand">Marlowby</p>
+      <p>A subscription box of local goods and stories from a different American city every month.</p>
+    </div>
+    <nav aria-label="Shop">
+      <p class="site-footer__head">Shop</p>
+      <ul class="footer-list">
+        <li><a href="plans.html">Plans</a></li>
+        <li><a href="signup.html">Sign up</a></li>
+        <li><a href="cities.html">Past cities</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Company">
+      <p class="site-footer__head">Company</p>
+      <ul class="footer-list">
+        <li><a href="about.html">Our mission</a></li>
+        <li><a href="makers.html">Makers</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Project">
+      <p class="site-footer__head">Project</p>
+      <ul class="footer-list">
+        <li><a href="works-cited.html">Works Cited</a></li>
+        <li><a href="ai-usage.html">AI usage</a></li>
+        <li><a href="about.html#fictional">About this project</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap site-footer__base">
+    <span>© 2027 Marlowby, a BPA Website Design project. Businesses, people and prices are fictional.</span>
+    <span>Photography: Unsplash contributors, credited in <a href="works-cited.html">Works Cited</a></span>
+  </div>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<!-- /chrome:footer -->
+</body>
+</html>

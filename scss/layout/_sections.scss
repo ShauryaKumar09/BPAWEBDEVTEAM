@@ -1,0 +1,53 @@
+@use "../abstracts" as *;
+
+.section { padding-block: sp(20); @include up(tablet) { padding-block: sp(32); } }
+.section--sand { background: $sand; }
+.section--white { background: $white; border-block: 1px solid $line; }
+.section--dark { background: $forest; color: $paper; .lede, .muted { color: $on-dark-2; } a:hover { color: $tan; } }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: sp(6); flex-wrap: wrap; margin-bottom: sp(12); }
+.split { display: grid; gap: sp(12); align-items: center;
+  @include up(tablet) { grid-template-columns: 1fr 1fr; gap: sp(24); } }
+.split--5-6 { @include up(tablet) { grid-template-columns: 5fr 6fr; } }
+.split--1-2 { @include up(tablet) { grid-template-columns: 1fr 2fr; align-items: start; gap: sp(16); } }
+.stack > * + * { margin-top: sp(6); }
+.grid-4 { display: grid; gap: sp(7); grid-template-columns: repeat(2, 1fr); @include up(tablet) { grid-template-columns: repeat(4, 1fr); } }
+.grid-3 { display: grid; gap: sp(8); grid-template-columns: 1fr; @include up(tablet) { grid-template-columns: repeat(3, 1fr); } }
+.media { overflow: hidden; background: $line;
+  picture { display: block; width: 100%; height: 100%; }
+  img { width: 100%; height: 100%; object-fit: cover; } }
+.media--45 { aspect-ratio: 4 / 5; } .media--43 { aspect-ratio: 4 / 3; } .media--32 { aspect-ratio: 3 / 2; }
+
+// Hero
+.hero {
+  position: relative; overflow: hidden; background: $forest; color: $paper;
+  height: calc(100svh - #{$header-h} - 38px); min-height: 600px; max-height: 860px;
+  &__img, &__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  &__shade { position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(18,22,19,.82) 0%, rgba(18,22,19,.6) 42%, rgba(18,22,19,.08) 75%),
+                linear-gradient(0deg, rgba(18,22,19,.55) 0%, rgba(18,22,19,0) 45%); }
+  &__content { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: sp(20); gap: sp(6); }
+  h1 { @include display($fs-hero); line-height: 1; max-width: 11em; }
+  p { font-size: $fs-md; color: #F3EEE6; max-width: 34em; }
+  @include down(tablet) { &__shade { background: linear-gradient(0deg, rgba(18,22,19,.88) 0%, rgba(18,22,19,.5) 60%, rgba(18,22,19,.25) 100%); } }
+}
+.page-hero { padding-block: sp(20) sp(16); border-bottom: 1px solid $line;
+  h1 { @include display($fs-2xl); max-width: 16em; }
+  .lede { margin-top: sp(6); } }
+.city-hero { position: relative; color: $paper; background: $forest; min-height: 520px; display: flex; align-items: flex-end;
+  .hero__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero__content { padding-block: sp(20); height: auto; }
+  h1 { @include display($fs-2xl); } }
+.trust { border-bottom: 1px solid $line;
+  ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: sp(4) sp(8); padding-block: sp(7); font-size: $fs-sm; font-weight: 600; text-align: center;
+    @include up(tablet) { grid-template-columns: repeat(4, 1fr); } } }
+.steps { display: grid; gap: sp(10); grid-template-columns: 1fr; @include up(phone) { grid-template-columns: repeat(3, 1fr); }
+  &__n { font-family: $font-display; font-size: 1.375rem; color: $rust; margin-bottom: sp(4); }
+  h3 { margin-bottom: sp(2); } p { color: $ink-2; } }
+.facts { border-top: 1px solid $sand-line; padding-top: sp(5); font-size: .9375rem; color: $ink-2; }
+.quote { @include display(clamp(1.75rem, 2vw + 1rem, 2.625rem)); line-height: 1.22; text-indent: -.4em; }
+.prose { max-width: 70ch; h2 { font-size: 2rem; margin-top: sp(12); margin-bottom: sp(4); } h3 { margin-top: sp(8); margin-bottom: sp(2); } p + p { margin-top: sp(4); } ul { padding-left: sp(5); } li + li { margin-top: sp(2); } }
+.h-small { font-family: $font-body; font-size: $fs-base; font-weight: 600; letter-spacing: 0; margin-bottom: sp(3); }
+.plain-list { padding-left: sp(5); color: $ink-2; li + li { margin-top: sp(1); } }
+.notice { padding: sp(5) sp(6); border: 1px solid $line; border-radius: $radius-card; background: $white; }
+.prose .cite-list { list-style: none; padding-left: 0; li { padding-left: 2em; text-indent: -2em; overflow-wrap: anywhere; } }
+.prose table { margin-top: sp(4); }

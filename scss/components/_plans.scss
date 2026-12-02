@@ -1,0 +1,26 @@
+@use "../abstracts" as *;
+
+.plans { display: grid; grid-template-columns: 1fr; border: 1px solid $line; background: $white; border-radius: $radius-card; overflow: hidden;
+  @include up(tablet) { grid-template-columns: repeat(3, 1fr); } }
+.plan { padding: sp(12) sp(10); display: flex; flex-direction: column; gap: sp(5);
+  & + & { border-top: 1px solid $line; @include up(tablet) { border-top: 0; border-left: 1px solid $line; } }
+  &__top { display: flex; justify-content: space-between; align-items: center; gap: sp(3); }
+  h3 { font-size: $fs-lg; }
+  &__desc { color: $ink-2; }
+  &__price { font-family: $font-display; font-size: 3.5rem; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
+  &__per { font-size: .9375rem; color: $ink-3; }
+  ul { display: flex; flex-direction: column; gap: sp(3); font-size: .9375rem; color: $ink-2; }
+  li { padding-left: sp(6); position: relative;
+    &::before { content: ""; position: absolute; left: 2px; top: .45em; width: 10px; height: 5px; border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); } }
+  .btn { margin-top: auto; }
+  &--featured { background: $forest; color: $paper; .plan__desc, .plan__per, ul { color: $on-dark-2; } }
+  &__badge { font-size: $fs-sm; font-weight: 600; color: $tan; }
+}
+.plans-head { text-align: center; display: flex; flex-direction: column; align-items: center; gap: sp(6); margin-bottom: sp(14); }
+.compare { width: 100%; border-collapse: collapse; background: $white; font-size: .9375rem;
+  th, td { padding: sp(4); border-bottom: 1px solid $line; text-align: center; }
+  th[scope="row"], thead th:first-child { text-align: left; font-weight: 500; }
+  thead th { font-weight: 600; }
+  .yes, .no { display: inline-block; width: 20px; height: 20px; }
+  caption { text-align: left; padding-bottom: sp(4); font-weight: 600; } }
+.table-scroll { overflow-x: auto; border: 1px solid $line; border-radius: $radius-card; }

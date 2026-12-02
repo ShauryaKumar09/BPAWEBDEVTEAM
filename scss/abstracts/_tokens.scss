@@ -1,0 +1,48 @@
+@use "sass:map";
+// Design tokens from Homepage v3 (Design canvas). One accent: rust.
+$forest: #1E2A23;
+$forest-2: #2E3E34;
+$forest-line: #3A4740;
+$paper: #FAF7F2;
+$sand: #EFE9DF;
+$sand-line: #CFC6B7;
+$line: #E4DDD1;
+$white: #FFFFFF;
+$rust: #B4471F;      // accent on light grounds (4.9:1 on paper)
+$rust-text: #8A3A1A; // small text in rust on sand
+$tan: #D9B89C;       // accent on dark grounds
+$ink: $forest;
+$ink-2: #3B443E;     // secondary text (9:1 on paper)
+$ink-3: #5A635D;     // muted text (5.9:1 on paper)
+$on-dark-2: #C9CFC9;
+$error: #A12A1A;
+$success: #2F6B45;
+
+$font-display: "Newsreader", Georgia, "Times New Roman", serif;
+$font-body: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+// Type scale (rem at 16px)
+$fs-xs: .8125rem;  // 13
+$fs-sm: .875rem;   // 14
+$fs-base: 1rem;    // 16
+$fs-md: 1.125rem;  // 18
+$fs-lg: 1.25rem;   // 20
+$fs-xl: clamp(2rem, 3.2vw + 1rem, 3.25rem);   // section h2, 52 max
+$fs-2xl: clamp(2.5rem, 4vw + 1rem, 4rem);     // page h1
+$fs-hero: clamp(2.75rem, 4.4vw + 1rem, 4.5rem); // hero h1, 72 max
+
+// Spacing on a 4px grid
+$space: (1: 4px, 2: 8px, 3: 12px, 4: 16px, 5: 20px, 6: 24px, 7: 28px, 8: 32px, 10: 40px, 12: 48px, 14: 56px, 16: 64px, 20: 80px, 24: 96px, 32: 128px);
+@function sp($k) { @return map.get($space, $k); }
+
+$radius-control: 999px;
+$radius-card: 14px;
+$radius-field: 12px;
+$wrap: 1240px;
+$header-h: 76px;
+
+$ease: cubic-bezier(.16, 1, .3, 1);
+$dur-fast: .18s;
+$dur: .3s;
+
+$breakpoints: (phone: 600px, tablet: 900px, desktop: 1200px);

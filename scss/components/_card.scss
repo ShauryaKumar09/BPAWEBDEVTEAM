@@ -1,0 +1,13 @@
+@use "../abstracts" as *;
+
+// Product / maker / city card: photo, meta, title. One style site-wide.
+.card {
+  display: flex; flex-direction: column; gap: sp(4); text-decoration: none; color: inherit;
+  .media img { transition: transform .5s $ease; }
+  &:hover .media img { transform: scale(1.02); }
+  &:hover h3 { color: $rust; }
+  &__meta { font-size: $fs-xs; color: $ink-3; margin-bottom: sp(1); }
+  h3 { transition: color $dur-fast ease; }
+  &__line { font-size: $fs-sm; color: $ink-2; margin-top: sp(1); }
+}
+.tag { display: inline-block; font-size: $fs-xs; font-weight: 600; color: $rust; }

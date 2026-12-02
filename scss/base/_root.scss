@@ -1,0 +1,11 @@
+@use "../abstracts" as *;
+// Tokens as custom properties so scripts and one-offs share them.
+:root {
+  --color-forest: #{$forest};
+  --color-paper: #{$paper};
+  --color-sand: #{$sand};
+  --color-rust: #{$rust};
+  --color-line: #{$line};
+  --ease: #{$ease};
+  --header-h: #{$header-h};
+}

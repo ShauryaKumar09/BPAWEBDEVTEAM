@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marlowby · A different American city in a box, every month</title>
+  <meta name="description" content="Marlowby is a monthly subscription box of small-batch goods and stories from one U.S. city's independent makers. This month: Savannah, Georgia. From $34 a box.">
+  <meta name="theme-color" content="#1E2A23">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-nav="home">
+<!-- chrome:header -->
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="announce">December's city is revealed: Savannah, Georgia. Order by Dec 15 to get it. <a href="cities/savannah.html">See the box</a></div>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-primary" aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="plans.html" data-nav="plans">Plans</a></li>
+        <li><a href="cities.html" data-nav="cities">Cities</a></li>
+        <li><a href="makers.html" data-nav="makers">Makers</a></li>
+        <li><a href="about.html" data-nav="about">About</a></li>
+      </ul>
+    </nav>
+    <a class="site-header__brand" href="index.html">Marlowby</a>
+    <div class="site-header__actions">
+      <button class="icon-btn search-open" type="button" aria-label="Search the site" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <a class="btn btn--dark btn--sm" href="plans.html">Subscribe</a>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="mobile-menu__top">
+      <span class="site-header__brand">Marlowby</span>
+      <button class="icon-btn menu-close" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <ul class="nav-list">
+      <li><a href="index.html" data-nav="home" aria-current="page">Home</a></li>
+      <li><a href="plans.html" data-nav="plans">Plans</a></li>
+      <li><a href="cities.html" data-nav="cities">Cities</a></li>
+      <li><a href="makers.html" data-nav="makers">Makers</a></li>
+      <li><a href="about.html" data-nav="about">About</a></li>
+    </ul>
+    <a class="btn btn--dark" href="plans.html">Subscribe</a>
+  </div>
+</header>
+<dialog class="search-dialog" aria-label="Search Marlowby" data-root="">
+  <div class="search-dialog__top">
+    <label class="visually-hidden" for="site-search">Search cities, makers and products</label>
+    <input id="site-search" type="search" placeholder="Search cities, makers, products" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <button class="icon-btn search-close" type="button" aria-label="Close search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="search-dialog__results" id="search-results" role="listbox" aria-label="Results"></div>
+</dialog>
+<!-- /chrome:header -->
+
+<main id="content">
+  <section class="hero" aria-labelledby="hero-title">
+    <picture class="hero__img">
+      <source type="image/webp" srcset="assets/img/hero-800.webp 800w, assets/img/hero-1600.webp 1600w" sizes="100vw">
+      <img src="assets/img/hero-1600.jpg" srcset="assets/img/hero-800.jpg 800w, assets/img/hero-1600.jpg 1600w" sizes="100vw" alt="Kraft-paper Marlowby boxes tied with red-and-white twine and a sprig of cedar" width="1600" height="1067" fetchpriority="high">
+    </picture>
+    <div class="hero__shade"></div>
+    <div class="wrap hero__content">
+      <h1 id="hero-title" class="rise">A new American city on your doorstep, every month</h1>
+      <p class="rise rise-2">Small-batch goods from one city's independent makers, chosen by people who live there. From <span class="num">$34</span> a box, with free shipping and no commitment.</p>
+      <div class="btn-row rise rise-3">
+        <a class="btn btn--light" href="cities/savannah.html">Get the Savannah box</a>
+        <a class="btn btn--ghost-light" href="#how-it-works">How it works</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <ul class="wrap">
+      <li>Free U.S. shipping</li>
+      <li>Skip or cancel anytime</li>
+      <li>Makers paid upfront</li>
+      <li>New city on the 1st</li>
+    </ul>
+  </div>
+
+  <section class="section" id="how-it-works" aria-labelledby="hiw-title">
+    <div class="wrap split split--1-2">
+      <h2 id="hiw-title">How Marlowby works</h2>
+      <ol class="steps">
+        <li><p class="steps__n" aria-hidden="true">i.</p><h3>Choose a plan</h3><p>Monthly, or prepay for twelve months and save 15%. Gifting is one click.</p></li>
+        <li><p class="steps__n" aria-hidden="true">ii.</p><h3>We go local</h3><p>Each month we pick a city and work with five to eight of its independent makers.</p></li>
+        <li><p class="steps__n" aria-hidden="true">iii.</p><h3>Unbox the place</h3><p>Your box arrives around the 20th, with each maker's story and a guide to the city.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section--sand" aria-labelledby="city-title">
+    <div class="split" style="gap:0">
+      <div class="media" style="min-height:520px;height:100%">
+        <picture>
+          <source type="image/webp" srcset="assets/img/savannah-800.webp 800w, assets/img/savannah-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw">
+          <img src="assets/img/savannah-800.jpg" srcset="assets/img/savannah-800.jpg 800w, assets/img/savannah-1600.jpg 1600w" sizes="(min-width: 900px) 50vw, 100vw" alt="A fountain in a Savannah square framed by live oaks hung with Spanish moss" width="1066" height="1600" loading="lazy">
+        </picture>
+      </div>
+      <div class="wrap stack" style="padding-block:96px;max-width:620px">
+        <h2 id="city-title">December: Savannah, Georgia</h2>
+        <p class="lede">Twenty-two shaded squares, a working riverfront and a food culture built on Lowcountry kitchens. This box brings together six makers from three neighborhoods: a hot sauce bottler, a candle studio, a coffee roaster and more.</p>
+        <p class="facts">Six makers, nine full-size items, over <span class="num">$90</span> in retail value.</p>
+        <div class="btn-row">
+          <a class="btn btn--dark" href="plans.html">Get this box</a>
+          <a class="btn btn--line" href="cities/savannah.html">Explore Savannah</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="inside-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="inside-title">Inside the Savannah box</h2>
+        <a class="link-arrow" href="cities/savannah.html#box">See all nine items</a>
+      </div>
+      <ul class="grid-4">
+        <li><a class="card" href="maker.html?id=tybee-tide"><div class="media media--45"><picture><source type="image/webp" srcset="assets/img/sauce-800.webp" ><img src="assets/img/sauce-800.jpg" alt="Bottles of small-batch hot sauce on a shop shelf" width="800" height="533" loading="lazy"></picture></div><div><p class="card__meta">Tybee Tide · Pantry</p><h3>Datil Pepper Hot Sauce</h3></div></a></li>
+        <li><a class="card" href="maker.html?id=moss-marsh"><div class="media media--45"><picture><source type="image/webp" srcset="assets/img/candle-800.webp"><img src="assets/img/candle-800.jpg" alt="A lit candle in a glass jar on a wooden table" width="533" height="800" loading="lazy"></picture></div><div><p class="card__meta">Moss &amp; Marsh · Home</p><h3>Live Oak Soy Candle</h3></div></a></li>
+        <li><a class="card" href="maker.html?id=bay-street"><div class="media media--45"><picture><source type="image/webp" srcset="assets/img/coffee-800.webp"><img src="assets/img/coffee-800.jpg" alt="Kraft paper coffee bags with white labels" width="534" height="800" loading="lazy"></picture></div><div><p class="card__meta">Bay Street Roasters · Pantry</p><h3>Riverfront Blend, 8 oz</h3></div></a></li>
+        <li><a class="card" href="maker.html?id=lowcountry-table"><div class="media media--45"><picture><source type="image/webp" srcset="assets/img/flatlay-800.webp"><img src="assets/img/flatlay-800.jpg" alt="A cozy flat lay with a wrapped gift, coffee and a photo print" width="800" height="800" loading="lazy"></picture></div><div><p class="card__meta">Experience</p><h3>A Lowcountry Supper Guide</h3></div></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--dark" aria-labelledby="spot-title">
+    <div class="wrap split split--5-6">
+      <div class="media media--45"><picture><source type="image/webp" srcset="assets/img/maker-800.webp 800w, assets/img/maker-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 100vw"><img src="assets/img/maker-800.jpg" alt="A maker at her workbench in a sunlit studio, packing kraft paper bags" width="533" height="800" loading="lazy"></picture></div>
+      <div class="stack">
+        <h2 id="spot-title" class="visually-hidden">Maker spotlight</h2>
+        <blockquote class="quote">“A box like this puts my work on kitchen tables in towns I'll never visit. That's a new customer every time.”</blockquote>
+        <p class="muted">Renée Calloway, founder of Moss &amp; Marsh Candle Co., Starland District</p>
+        <p><a class="link-arrow" href="makers.html">Meet all the makers</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="plans-title" data-plans-scope>
+    <div class="wrap">
+      <div class="plans-head">
+        <h2 id="plans-title">Choose your plan</h2>
+        <div class="toggle" role="group" aria-label="Billing" data-billing-toggle>
+          <button type="button" data-billing="monthly" aria-pressed="true">Pay monthly</button>
+          <button type="button" data-billing="annual" aria-pressed="false">Prepay 12 months · save 15%</button>
+        </div>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>The Postcard</h3><p class="plan__desc">Four or five favorites from the month's city.</p>
+          <p><span class="plan__price" data-price="postcard">$34</span> <span class="plan__per" data-per>/ month</span></p>
+          <ul><li>4–5 full-size items</li><li>Maker story cards</li><li>Free shipping</li></ul>
+          <a class="btn btn--line" href="signup.html?plan=postcard&amp;billing=monthly" data-plan-link="postcard">Choose the Postcard</a>
+        </article>
+        <article class="plan plan--featured">
+          <div class="plan__top"><h3>The Weekender</h3><span class="plan__badge">Most popular</span></div><p class="plan__desc">The full city box, our standard edition.</p>
+          <p><span class="plan__price" data-price="weekender">$55</span> <span class="plan__per" data-per>/ month</span></p>
+          <ul><li>8–10 full-size items</li><li>A recipe or local activity</li><li>City guide and collectible stamp</li></ul>
+          <a class="btn btn--light" href="signup.html?plan=weekender&amp;billing=monthly" data-plan-link="weekender">Choose the Weekender</a>
+        </article>
+        <article class="plan">
+          <h3>The Local</h3><p class="plan__desc">Everything, sized to share, plus a limited piece.</p>
+          <p><span class="plan__price" data-price="local">$85</span> <span class="plan__per" data-per>/ month</span></p>
+          <ul><li>Everything in the Weekender</li><li>One limited maker exclusive</li><li>Live virtual city tour</li></ul>
+          <a class="btn btn--line" href="signup.html?plan=local&amp;billing=monthly" data-plan-link="local">Choose the Local</a>
+        </article>
+      </div>
+      <p class="muted" style="text-align:center;margin:24px auto 0"><a href="plans.html#compare">Compare plans in detail</a></p>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="mission-title">
+    <div class="wrap split">
+      <div class="stack">
+        <h2 id="mission-title">Every box keeps a small business open a little longer</h2>
+        <p class="lede">We pay makers full wholesale price before the box ships. Every item links back to the maker's own shop, so the customers we bring them are theirs to keep.</p>
+        <a class="btn btn--line" href="about.html">Read our maker promise</a>
+      </div>
+      <div class="media media--43"><picture><source type="image/webp" srcset="assets/img/store-800.webp 800w, assets/img/store-1600.webp 1600w" sizes="(min-width: 900px) 45vw, 100vw"><img src="assets/img/store-800.jpg" alt="A shop window sign that thanks customers for supporting local business" width="800" height="533" loading="lazy"></picture></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap split split--1-2">
+      <div class="stack">
+        <h2 id="faq-title">Questions</h2>
+        <p class="muted">Something else? See <a href="about.html">About Marlowby</a>.</p>
+      </div>
+      <div class="accordion">
+        <details open><summary>When will my box arrive?</summary><p>Boxes ship on the 18th and usually arrive within three to five days. Order by the 15th to get that month's city.</p></details>
+        <details><summary>Can I skip a month or cancel?</summary><p>Yes, from your account, any time before the 15th. There are no fees.</p></details>
+        <details><summary>How do you choose the makers?</summary><p>They must be independently owned, based in the featured city, and make what they sell.</p></details>
+        <details><summary>Can I send Marlowby as a gift?</summary><p>Choose "It's a gift" during sign-up and we'll include a printed note.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- chrome:footer -->
+<section class="newsletter" aria-labelledby="nl-title">
+  <div class="wrap newsletter__inner">
+    <h2 id="nl-title">Be the first to know where we're going next</h2>
+    <p>One email a month, when the next city is revealed.</p>
+    <form class="newsletter-form" novalidate>
+      <div class="field-row">
+        <label class="visually-hidden" for="nl-email">Email address</label>
+        <input id="nl-email" name="email" type="email" placeholder="Email address" autocomplete="email" required aria-describedby="nl-error">
+        <button class="btn btn--light" type="submit">Sign up</button>
+      </div>
+      <p class="field-error" id="nl-error" hidden></p>
+    </form>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div>
+      <p class="site-footer__brand">Marlowby</p>
+      <p>A subscription box of local goods and stories from a different American city every month.</p>
+    </div>
+    <nav aria-label="Shop">
+      <p class="site-footer__head">Shop</p>
+      <ul class="footer-list">
+        <li><a href="plans.html">Plans</a></li>
+        <li><a href="signup.html">Sign up</a></li>
+        <li><a href="cities.html">Past cities</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Company">
+      <p class="site-footer__head">Company</p>
+      <ul class="footer-list">
+        <li><a href="about.html">Our mission</a></li>
+        <li><a href="makers.html">Makers</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Project">
+      <p class="site-footer__head">Project</p>
+      <ul class="footer-list">
+        <li><a href="works-cited.html">Works Cited</a></li>
+        <li><a href="ai-usage.html">AI usage</a></li>
+        <li><a href="about.html#fictional">About this project</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap site-footer__base">
+    <span>© 2027 Marlowby, a BPA Website Design project. Businesses, people and prices are fictional.</span>
+    <span>Photography: Unsplash contributors, credited in <a href="works-cited.html">Works Cited</a></span>
+  </div>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<!-- /chrome:footer -->
+</body>
+</html>
