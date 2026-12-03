@@ -75,6 +75,11 @@ export function initStory(host) {
   const L = phone
     ? { x0: 0, cam: [0, 4.6, 12.5], target: -1.4, upTarget: 0.6, upCam: [0, 5.8, 14], endRig: [0, -4.5, 0], endScale: 0.5 }
     : { x0: 1.35, cam: [0, 4.2, 9.5], target: 1.2, upTarget: 2.45, upCam: [0, 5.4, 10.8], endRig: [-2.3, 1.1, 0], endScale: 0.62 };
+  // Wide screens: put the box in the middle of the space right of the captions, whatever the aspect ratio.
+  if (!phone) {
+    const halfW = Math.tan((stage.camera.fov * Math.PI) / 360) * Math.hypot(...L.cam) * (stageEl.clientWidth / stageEl.clientHeight);
+    L.x0 = Math.min(3.4, Math.max(1.2, halfW * 0.4));
+  }
   rig.position.x = L.x0;
   target.y = L.target;
   camera.position.set(...L.cam);
