@@ -6,11 +6,7 @@ A 3D Marlowby box that visitors can turn and open to see what's inside this mont
 ## ADDED Requirements
 
 ### Requirement: Homepage box
-The homepage hero SHALL show a 3D Marlowby box that turns slowly on its own. The box SHALL NOT respond to dragging there, and it SHALL NOT hide the hero headline or the call-to-action buttons at any width from 320px to 1440px.
-
-#### Scenario: Hero at desktop
-- **WHEN** the homepage loads at 1440x900
-- **THEN** the box is visible, turning, and the headline and buttons are fully readable
+The homepage SHALL show the 3D Marlowby box as part of the scroll-driven box story (see the box-story capability in add-3d-box-story). The box SHALL NOT hide the headline or the call-to-action buttons at any width from 320px to 1440px.
 
 #### Scenario: Small screen
 - **WHEN** the homepage loads at 390px wide
@@ -28,7 +24,7 @@ On the dashboard, the box SHALL turn when the visitor drags it with a mouse or t
 - **THEN** the box turns to the next side
 
 ### Requirement: Reduced motion
-When the visitor prefers reduced motion, the box SHALL appear still, at a fixed three-quarter angle, with no automatic turning. Opening SHALL show the items without the fly-out animation.
+When the visitor prefers reduced motion, the box SHALL appear still, with no scroll-driven or automatic animation. Opening SHALL show the items without the fly-out animation.
 
 #### Scenario: Reduced motion
 - **WHEN** reduced motion is emulated and the homepage loads

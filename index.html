@@ -69,20 +69,29 @@
 <!-- /chrome:header -->
 
 <main id="content">
-  <section class="hero" aria-labelledby="hero-title">
-    <picture class="hero__img">
-      <source type="image/webp" srcset="assets/img/hero-800.webp 800w, assets/img/hero-1600.webp 1600w" sizes="100vw">
-      <img src="assets/img/hero-1600.jpg" srcset="assets/img/hero-800.jpg 800w, assets/img/hero-1600.jpg 1600w" sizes="100vw" alt="Kraft-paper Marlowby boxes tied with red-and-white twine and a sprig of cedar" width="1600" height="1067" fetchpriority="high">
-    </picture>
-    <div class="hero__shade"></div>
-    <div class="wrap hero__content">
-      <h1 id="hero-title" class="rise">A new American city on your doorstep, every month</h1>
-      <p class="rise rise-2">Small-batch goods from one city's independent makers, chosen by people who live there. From <span class="num">$34</span> a box, with free shipping and no commitment.</p>
-      <div class="btn-row rise rise-3">
-        <a class="btn btn--light" href="cities/savannah.html">Get the Savannah box</a>
-        <a class="btn btn--ghost-light" href="#how-it-works">How it works</a>
+  <section class="story" data-story aria-labelledby="story-title">
+    <a class="story__skip" href="#how-it-works">Skip the intro</a>
+    <div class="story__stage">
+      <canvas aria-hidden="true"></canvas>
+      <picture class="story__photo">
+        <source type="image/webp" srcset="assets/img/hero-800.webp 800w, assets/img/hero-1600.webp 1600w" sizes="100vw">
+        <img src="assets/img/hero-1600.jpg" srcset="assets/img/hero-800.jpg 800w, assets/img/hero-1600.jpg 1600w" sizes="100vw" alt="Kraft-paper Marlowby boxes tied with red-and-white twine and a sprig of cedar" width="1600" height="1067">
+      </picture>
+      <div class="story__tags" aria-hidden="true"></div>
+      <div class="story__map"></div>
+      <div class="story__caps">
+        <div class="story__cap">
+          <p class="story__step" data-story-step>December · Box 14</p>
+          <h1 id="story-title">A new American city on your doorstep, every month</h1>
+          <p>Small-batch goods from one city's independent makers. From <span class="num">$34</span> a box, with free shipping and no commitment. Scroll to open this month's box.</p>
+          <div class="btn-row"><a class="btn btn--dark" href="cities/savannah.html">Get the Savannah box</a><a class="btn btn--line" href="#how-it-works">How it works</a></div>
+        </div>
+        <div class="story__cap"><p class="story__step">Inside</p><h2>Untie the twine</h2><p>Every box is packed by hand and sealed with a city stamp.</p></div>
+        <div class="story__cap"><p class="story__step">Six makers, one city</p><h2>Hot sauce, candles, coffee and more</h2><p data-story-makers>Small-batch goods from Savannah's independent makers.</p>
+          <ul class="visually-hidden" data-story-items><li>Datil Pepper Hot Sauce, from Tybee Tide Hot Sauce</li><li>Live Oak Soy Candle, from Moss &amp; Marsh Candle Co.</li><li>Riverfront Blend, from Bay Street Roasters</li><li>Letterpress Square Postcards, from Forsyth Paper Goods</li><li>Copper Kettle Pecan Pralines, from Riverside Pralines</li><li>Datil Pepper Jelly, from Tybee Tide Hot Sauce</li></ul></div>
+        <div class="story__cap"><p class="story__step">Packed</p><h2>Back in the box</h2><p>Each item travels with its maker's story card.</p></div>
+        <div class="story__cap"><p class="story__step">Five days</p><h2>From Savannah to your door</h2><p>The truck leaves the city on the 15th, and members can follow it stop by stop. <a href="account.html">See your box</a></p><p class="visually-hidden" data-story-route>The box leaves Savannah on day 1 and reaches Columbus, Ohio on day 5.</p></div>
       </div>
-      <div class="hero__box rise rise-3" data-box="ambient"></div>
     </div>
   </section>
 
@@ -103,14 +112,6 @@
         <li><p class="steps__n" aria-hidden="true">ii.</p><h3>We go local</h3><p>Each month we pick a city and work with five to eight of its independent makers.</p></li>
         <li><p class="steps__n" aria-hidden="true">iii.</p><h3>Unbox the place</h3><p>Your box arrives around the 20th, with each maker's story and a guide to the city.</p></li>
       </ol>
-    </div>
-    <div class="wrap hiw-route">
-      <div class="hiw-route__text">
-        <h3>From Savannah to your door</h3>
-        <p>Every box leaves the month's city by truck and reaches most of the country in five days. Members can follow theirs, stop by stop.</p>
-        <a class="link-arrow" href="account.html">See your box</a>
-      </div>
-      <div data-route="once"></div>
     </div>
   </section>
 
@@ -275,5 +276,6 @@
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>
 <!-- /chrome:footer -->
+<script src="js/box3d.js"></script>
 </body>
 </html>

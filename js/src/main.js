@@ -5,7 +5,6 @@ import { initNewsletter } from "./newsletter.js";
 import { initPlans } from "./plans.js";
 import { initSignup } from "./signup.js";
 import { initDirectory, initProfile, initCityLists } from "./makers.js";
-import { initBoxes } from "./box3d.js";
 import { initRoutes } from "./route.js";
 import { initDashboard } from "./dashboard.js";
 
@@ -18,7 +17,6 @@ const start = () => {
   initDirectory();
   initProfile();
   initCityLists();
-  initBoxes();
   initRoutes();
   initDashboard();
 };

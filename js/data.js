@@ -105,23 +105,24 @@ window.MARLOWBY = {
       story: "A two-person label that records Tremé brass bands live and presses small vinyl runs." }
   ],
 
+  // model: which 3D shape stands in for the product in the box story (bottle, candle, bag, cards, tin, jar).
   products: [
-    { id: "datil-sauce", name: "Datil Pepper Hot Sauce", maker: "tybee-tide", city: "savannah" },
-    { id: "live-oak-candle", name: "Live Oak Soy Candle", maker: "moss-marsh", city: "savannah" },
-    { id: "riverfront-blend", name: "Riverfront Blend, 8 oz", maker: "bay-street", city: "savannah" },
+    { id: "datil-sauce", name: "Datil Pepper Hot Sauce", model: "bottle", maker: "tybee-tide", city: "savannah" },
+    { id: "live-oak-candle", name: "Live Oak Soy Candle", model: "candle", maker: "moss-marsh", city: "savannah" },
+    { id: "riverfront-blend", name: "Riverfront Blend, 8 oz", model: "bag", maker: "bay-street", city: "savannah" },
     { id: "supper-guide", name: "A Lowcountry Supper Guide", maker: "lowcountry-table", city: "savannah" },
-    { id: "square-postcards", name: "Letterpress Square Postcards", maker: "forsyth-paper", city: "savannah" },
-    { id: "pecan-pralines", name: "Copper Kettle Pecan Pralines", maker: "river-street-sweets", city: "savannah" },
-    { id: "datil-jelly", name: "Datil Pepper Jelly", maker: "tybee-tide", city: "savannah" },
-    { id: "magnolia-melts", name: "Magnolia Wax Melts", maker: "moss-marsh", city: "savannah" },
-    { id: "riverfront-decaf", name: "Riverfront Decaf, 4 oz", maker: "bay-street", city: "savannah" },
-    { id: "prickly-pear-jam", name: "Prickly Pear Jam", maker: "sonoran-pantry", city: "tucson" },
-    { id: "mesquite-flour", name: "Mesquite Flour", maker: "sonoran-pantry", city: "tucson" },
-    { id: "monsoon-candle", name: "Monsoon Candle", maker: "adobe-wick", city: "tucson" },
-    { id: "wool-socks", name: "Lake Wool Socks", maker: "north-shore-wool", city: "duluth" },
-    { id: "wild-rice-soup", name: "Wild Rice Soup Mix", maker: "lakewalk-provisions", city: "duluth" },
-    { id: "chicory-coffee", name: "Chicory Dark Roast", maker: "chicory-house", city: "new-orleans" },
-    { id: "brass-single", name: "Tremé Brass 7-inch Single", maker: "second-line-records", city: "new-orleans" }
+    { id: "square-postcards", name: "Letterpress Square Postcards", model: "cards", maker: "forsyth-paper", city: "savannah" },
+    { id: "pecan-pralines", name: "Copper Kettle Pecan Pralines", model: "tin", maker: "river-street-sweets", city: "savannah" },
+    { id: "datil-jelly", name: "Datil Pepper Jelly", model: "jar", maker: "tybee-tide", city: "savannah" },
+    { id: "magnolia-melts", name: "Magnolia Wax Melts", model: "tin", maker: "moss-marsh", city: "savannah" },
+    { id: "riverfront-decaf", name: "Riverfront Decaf, 4 oz", model: "bag", maker: "bay-street", city: "savannah" },
+    { id: "prickly-pear-jam", name: "Prickly Pear Jam", model: "jar", maker: "sonoran-pantry", city: "tucson" },
+    { id: "mesquite-flour", name: "Mesquite Flour", model: "bag", maker: "sonoran-pantry", city: "tucson" },
+    { id: "monsoon-candle", name: "Monsoon Candle", model: "candle", maker: "adobe-wick", city: "tucson" },
+    { id: "wool-socks", name: "Lake Wool Socks", model: "bag", maker: "north-shore-wool", city: "duluth" },
+    { id: "wild-rice-soup", name: "Wild Rice Soup Mix", model: "bag", maker: "lakewalk-provisions", city: "duluth" },
+    { id: "chicory-coffee", name: "Chicory Dark Roast", model: "bag", maker: "chicory-house", city: "new-orleans" },
+    { id: "brass-single", name: "Tremé Brass 7-inch Single", model: "cards", maker: "second-line-records", city: "new-orleans" }
   ],
 
   /* Photo credits. All are stand-ins for team photography (see Works Cited). Accessed December 1, 2026. */

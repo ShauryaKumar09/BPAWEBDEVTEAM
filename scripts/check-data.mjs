@@ -12,6 +12,10 @@ const credited = new Set(d.photos.map((p) => p.file));
 
 if (!cityIds.has(d.currentCity)) errors.push(`currentCity "${d.currentCity}" is not a city`);
 for (const m of d.makers) if (!cityIds.has(m.city)) errors.push(`maker ${m.id}: unknown city ${m.city}`);
+const MODELS = new Set(["bottle", "candle", "bag", "cards", "tin", "jar"]);
+for (const p of d.products) if (p.model !== undefined && !MODELS.has(p.model)) errors.push(`product ${p.id}: unknown model "${p.model}"`);
+const shown = d.products.filter((p) => p.city === d.currentCity && p.model).length;
+if (shown < 6) errors.push(`current city has ${shown} products with a 3D model; the box story needs 6`);
 for (const p of d.products) {
   if (!makerIds.has(p.maker)) errors.push(`product ${p.id}: unknown maker ${p.maker}`);
   if (!cityIds.has(p.city)) errors.push(`product ${p.id}: unknown city ${p.city}`);

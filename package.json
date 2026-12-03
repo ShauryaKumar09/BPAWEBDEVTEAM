@@ -6,13 +6,18 @@
   "scripts": {
     "build:css": "sass --no-source-map --style=compressed scss/main.scss css/main.css",
     "build:js": "esbuild js/src/main.js --bundle --format=iife --target=es2019 --minify --outfile=js/site.js",
-    "build": "node scripts/sync-chrome.mjs && npm run build:css && npm run build:js",
+    "build": "node scripts/sync-chrome.mjs && npm run build:css && npm run build:js && npm run build:3d",
     "watch": "sass --watch scss/main.scss css/main.css",
-    "check": "node scripts/check-chrome.mjs && node scripts/check-links.mjs && node scripts/check-data.mjs"
+    "check": "node scripts/check-chrome.mjs && node scripts/check-links.mjs && node scripts/check-data.mjs",
+    "build:3d": "esbuild js/src/three/entry.js --bundle --format=iife --target=es2019 --minify --legal-comments=none --outfile=js/box3d.js"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",
     "esbuild": "^0.28.2",
     "sass": "^1.108.2"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "gsap": "^3.15.1"
   }
 }

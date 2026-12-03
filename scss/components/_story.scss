@@ -1,0 +1,95 @@
+@use "../abstracts" as *;
+
+// Homepage box story (js/src/three/story.js). The section is tall; the stage sticks below the header
+// while scrolling drives the 3D timeline.
+.story { position: relative; height: 600vh; }
+.story__stage {
+  position: sticky; top: $header-h; height: calc(100vh - #{$header-h}); height: calc(100svh - #{$header-h}); overflow: hidden;
+  background: radial-gradient(ellipse at 60% 70%, #F3EDE3 0%, $paper 60%);
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+}
+.story__skip {
+  position: absolute; z-index: 5; top: sp(4); right: sp(4); font-size: $fs-sm; font-weight: 600;
+  background: $paper; border: 1px solid $line; border-radius: $radius-control; padding: sp(2) sp(4); text-decoration: none; color: $ink;
+  &:hover { border-color: $forest; }
+}
+.story__photo { display: none; }
+
+.story__caps { position: absolute; z-index: 2; left: max(#{sp(6)}, 6vw); bottom: 10vh; width: min(32rem, 88vw); pointer-events: none; }
+.story__cap {
+  position: absolute; bottom: 0;
+  h1, h2 { @include display(clamp(2rem, 3.6vw + .5rem, 3.75rem)); line-height: 1.02; }
+  p { margin-top: sp(4); font-size: 1.0625rem; color: $ink-2; max-width: 27em; }
+  a, .btn-row { pointer-events: auto; }
+  .btn-row { margin-top: sp(6); }
+}
+.story__step { font-weight: 700; font-size: $fs-xs; color: $rust-text; margin: 0 0 sp(3) !important; }
+
+.story__tags { position: absolute; inset: 0; pointer-events: none; }
+.story__tag {
+  position: absolute; left: 0; top: 0; display: grid; text-align: center; white-space: nowrap; opacity: 0;
+  font-size: $fs-xs; line-height: 1.3; background: rgba(250, 247, 242, .94); border: 1px solid $line; border-radius: 10px;
+  padding: 6px 10px; box-shadow: 0 6px 20px rgba(30, 42, 35, .08);
+  span { color: $ink-3; font-size: .75rem; }
+}
+
+.story__map {
+  position: absolute; z-index: 1; right: max(#{sp(6)}, 5vw); top: 50%; width: min(46vw, 640px); margin-top: calc(min(46vw, 640px) * -.42);
+  opacity: 0; visibility: hidden;
+  svg { display: block; width: 100%; height: auto; overflow: hidden; border-radius: 18px; background: $paper; border: 1px solid $line; box-shadow: 0 30px 60px -30px rgba(30, 42, 35, .35); }
+  .land { fill: $sand; stroke: $forest; stroke-width: 1; stroke-linejoin: round; }
+  .road { fill: none; stroke: $ink-3; stroke-width: 1.4; stroke-dasharray: 1 4; stroke-linecap: round; }
+  .road-done { fill: none; stroke: $rust; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0 1; }
+  .stop circle { fill: $paper; stroke: $forest; stroke-width: 1.2; }
+  .stop.end circle { fill: $rust; stroke: $paper; stroke-width: 1.6; }
+  .stop text { font: 700 9px $font-body; fill: $forest; paint-order: stroke; stroke: $paper; stroke-width: 3px; }
+}
+
+// Phones: box above, captions in a band at the bottom, map near the top.
+@include down(tablet) {
+  .story__caps { left: 0; right: 0; bottom: 0; width: auto; padding: sp(6) sp(5) sp(8); background: linear-gradient(0deg, $paper 72%, rgba(250, 247, 242, 0)); min-height: 42%; }
+  .story__cap { left: sp(5); right: sp(5); bottom: sp(8); h1, h2 { font-size: clamp(1.75rem, 7vw, 2.25rem); } p { font-size: 1rem; } }
+  .story__map { left: 5vw; right: 5vw; width: auto; top: sp(16); margin-top: 0; }
+  .story__skip { top: sp(3); right: sp(3); }
+  .story__tags { display: none; }
+}
+
+// Reduced motion (or ?still=1): not pinned; one still frame, then every caption as plain text.
+.story.is-still {
+  height: auto;
+  .story__stage { position: relative; top: 0; height: 80vh; overflow: visible; display: flex; flex-direction: column; }
+  .story__caps, .story__cap, .story__map { position: static; opacity: 1 !important; visibility: visible !important; transform: none !important; }
+  .story__caps { width: auto; padding: sp(12) 6vw; display: grid; gap: sp(10); background: none; margin-top: 80vh; }
+  .story__map { width: auto; max-width: 640px; margin: 0 6vw sp(16); }
+}
+.story.is-still .story__stage { height: auto; }
+.story.is-still canvas { position: absolute; top: 0; height: 80vh; }
+
+// No WebGL: the kraft-box photo fills the stage behind the first caption; other scenes become text.
+.story.no-webgl {
+  height: auto;
+  .story__stage { position: relative; top: 0; height: auto; min-height: 80vh; }
+  canvas, .story__tags { display: none; }
+  .story__photo { display: block; position: absolute; inset: 0; img { width: 100%; height: 100%; object-fit: cover; } }
+  .story__caps { position: relative; padding: sp(16) 6vw; display: grid; gap: sp(8); width: auto; left: 0; bottom: 0; background: rgba(250, 247, 242, .92); margin-top: 40vh; }
+  .story__cap, .story__map { position: static; opacity: 1 !important; visibility: visible !important; transform: none !important; }
+  .story__map { width: auto; max-width: 640px; margin: 0 6vw sp(16); }
+}
+
+// Account page viewer (js/src/three/viewer.js).
+.viewer__stage {
+  position: relative; height: 340px; cursor: grab; touch-action: pan-y; border-radius: $radius-card;
+  background: radial-gradient(ellipse at 50% 70%, #F3EDE3 0%, $white 70%);
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  &.is-dragging { cursor: grabbing; }
+  &:focus-visible { @include focus-ring; }
+}
+.viewer__controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: sp(3) sp(5); margin-top: sp(4); }
+.viewer__hint { font-size: $fs-sm; color: $ink-3; }
+.viewer__items {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr)); gap: sp(3); margin-top: sp(6);
+  a { display: grid; gap: 2px; height: 100%; padding: sp(3) sp(4); background: $white; border: 1px solid $line; border-radius: $radius-field; text-decoration: none; color: $ink; &:hover { border-color: $forest; } }
+  strong { font-size: $fs-sm; }
+  span { font-size: $fs-xs; color: $ink-3; }
+}
+.viewer.no-webgl .viewer__stage { display: none; }

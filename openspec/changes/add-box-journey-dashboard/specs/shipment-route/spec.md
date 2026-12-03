@@ -8,9 +8,9 @@ A map of the United States that shows a Marlowby box traveling by truck from the
 ### Requirement: Route map
 The route map SHALL draw the continental United States, a marker for the origin city, a marker for the destination, and a route between them. A truck icon SHALL move along the route. The map SHALL be original artwork that ships with the site.
 
-#### Scenario: Homepage How it works
-- **WHEN** the How it works section first scrolls into view
-- **THEN** the truck drives once from Savannah to the sample destination and stops there, without looping
+#### Scenario: Homepage story
+- **WHEN** the visitor scrolls to the last scene of the homepage box story
+- **THEN** the truck drives from Savannah to the sample destination as they scroll, and stops there
 
 #### Scenario: Dashboard
 - **WHEN** the dashboard loads
