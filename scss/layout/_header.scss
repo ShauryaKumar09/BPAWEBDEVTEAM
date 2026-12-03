@@ -39,3 +39,6 @@
   .site-header__actions .btn { display: none; }
   .site-header__actions { grid-column: 3; }
 }
+
+// The account icon steps out of the bar on the narrowest phones; the menu still links to it.
+@media (max-width: 379px) { .site-header__actions a.icon-btn { display: none; } }

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your account (demo) · Marlowby</title>
+  <meta name="description" content="A demo Marlowby member account: open this month's box in 3D, follow it by truck to your door, rate items and skip a month.">
+  <meta name="theme-color" content="#1E2A23">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-nav="account">
+<!-- chrome:header -->
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="announce">December's city is revealed: Savannah, Georgia. Order by Dec 15 to get it. <a href="cities/savannah.html">See the box</a></div>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-primary" aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="plans.html" data-nav="plans">Plans</a></li>
+        <li><a href="cities.html" data-nav="cities">Cities</a></li>
+        <li><a href="makers.html" data-nav="makers">Makers</a></li>
+        <li><a href="about.html" data-nav="about">About</a></li>
+      </ul>
+    </nav>
+    <a class="site-header__brand" href="index.html">Marlowby</a>
+    <div class="site-header__actions">
+      <button class="icon-btn search-open" type="button" aria-label="Search the site" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <a class="icon-btn" href="account.html" data-nav="account" aria-current="page" aria-label="Your account (demo)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      </a>
+      <a class="btn btn--dark btn--sm" href="plans.html">Subscribe</a>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="mobile-menu__top">
+      <span class="site-header__brand">Marlowby</span>
+      <button class="icon-btn menu-close" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <ul class="nav-list">
+      <li><a href="index.html" data-nav="home">Home</a></li>
+      <li><a href="plans.html" data-nav="plans">Plans</a></li>
+      <li><a href="cities.html" data-nav="cities">Cities</a></li>
+      <li><a href="makers.html" data-nav="makers">Makers</a></li>
+      <li><a href="about.html" data-nav="about">About</a></li>
+      <li><a href="account.html" data-nav="account" aria-current="page">Your account</a></li>
+    </ul>
+    <a class="btn btn--dark" href="plans.html">Subscribe</a>
+  </div>
+</header>
+<dialog class="search-dialog" aria-label="Search Marlowby" data-root="">
+  <div class="search-dialog__top">
+    <label class="visually-hidden" for="site-search">Search cities, makers and products</label>
+    <input id="site-search" type="search" placeholder="Search cities, makers, products" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <button class="icon-btn search-close" type="button" aria-label="Close search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="search-dialog__results" id="search-results" role="listbox" aria-label="Results"></div>
+</dialog>
+<!-- /chrome:header -->
+
+<main id="content">
+  <section class="section" id="dashboard">
+    <div class="wrap">
+      <div class="dash-top">
+        <div>
+          <h1 class="rise">Welcome back, <span id="dash-name">Pat</span></h1>
+          <p class="dash-plan" id="dash-plan">Weekender plan</p>
+        </div>
+        <a class="btn btn--line" href="signup.html?who=gift">Gift a box</a>
+      </div>
+      <p class="notice" style="margin-top:24px">This is a demo account for a BPA project. Nothing here is real, and your changes are saved only in this browser.</p>
+
+      <div class="dash-grid">
+        <section class="panel" aria-labelledby="box-title">
+          <h2 id="box-title">This month: Savannah</h2>
+          <div id="dash-box" data-box="interactive"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="ship-title">
+          <h2 id="ship-title">Where your box is</h2>
+          <div data-route="dashboard"></div>
+        </section>
+
+        <section class="panel panel--wide" aria-labelledby="next-title">
+          <div class="panel__row">
+            <div>
+              <h2 id="next-title" style="margin-bottom:8px">Next month</h2>
+              <p id="dash-skip-status">January 2027: active.</p>
+            </div>
+            <button class="btn btn--line dash-skip" id="dash-skip" type="button" aria-pressed="false">Skip January 2027</button>
+          </div>
+        </section>
+
+        <section class="panel panel--wide" aria-labelledby="rate-title">
+          <h2 id="rate-title">Rate what's in your box</h2>
+          <ul class="dash-ratings" id="dash-ratings"><li>Ratings load here.</li></ul>
+        </section>
+
+        <section class="panel panel--wide" aria-labelledby="pass-title">
+          <h2 id="pass-title">Your passport</h2>
+          <p style="margin-bottom:20px;color:#3B443E">A stamp for every city you've received. Select one to revisit it.</p>
+          <ul class="passport" id="dash-passport"></ul>
+        </section>
+      </div>
+
+      <div class="dash-reset">
+        <button class="btn btn--line btn--sm" id="dash-reset" type="button">Reset demo</button>
+        <span>Clears your skips and ratings in this browser.</span>
+      </div>
+      <p class="visually-hidden" id="dash-live" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<!-- chrome:footer -->
+<section class="newsletter" aria-labelledby="nl-title">
+  <div class="wrap newsletter__inner">
+    <h2 id="nl-title">Be the first to know where we're going next</h2>
+    <p>One email a month, when the next city is revealed.</p>
+    <form class="newsletter-form" novalidate>
+      <div class="field-row">
+        <label class="visually-hidden" for="nl-email">Email address</label>
+        <input id="nl-email" name="email" type="email" placeholder="Email address" autocomplete="email" required aria-describedby="nl-error">
+        <button class="btn btn--light" type="submit">Sign up</button>
+      </div>
+      <p class="field-error" id="nl-error" hidden></p>
+    </form>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div>
+      <p class="site-footer__brand">Marlowby</p>
+      <p>A subscription box of local goods and stories from a different American city every month.</p>
+    </div>
+    <nav aria-label="Shop">
+      <p class="site-footer__head">Shop</p>
+      <ul class="footer-list">
+        <li><a href="plans.html">Plans</a></li>
+        <li><a href="signup.html">Sign up</a></li>
+        <li><a href="cities.html">Past cities</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Company">
+      <p class="site-footer__head">Company</p>
+      <ul class="footer-list">
+        <li><a href="about.html">Our mission</a></li>
+        <li><a href="makers.html">Makers</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Project">
+      <p class="site-footer__head">Project</p>
+      <ul class="footer-list">
+        <li><a href="works-cited.html">Works Cited</a></li>
+        <li><a href="ai-usage.html">AI usage</a></li>
+        <li><a href="about.html#fictional">About this project</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap site-footer__base">
+    <span>© 2027 Marlowby, a BPA Website Design project. Businesses, people and prices are fictional.</span>
+    <span>Photography: Unsplash contributors, credited in <a href="works-cited.html">Works Cited</a></span>
+  </div>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<!-- /chrome:footer -->
+</body>
+</html>

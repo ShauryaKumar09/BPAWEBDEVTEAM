@@ -6,27 +6,45 @@
 window.MARLOWBY = {
   currentCity: "savannah",
 
+  // Demo member for account.html. Fictional. Change the name or home city here.
+  member: {
+    name: "Pat Rivera", plan: "weekender", since: "August 2026",
+    home: { name: "Columbus", state: "OH", geo: [-83.00, 39.96] },
+    received: ["new-orleans", "duluth", "tucson"],
+    nextMonth: "January 2027",
+    shipment: {
+      day: 3, arrives: "Thursday, December 18",
+      stops: [
+        { day: 1, name: "Savannah", state: "GA", note: "Packed at Bay Street Roasters' warehouse", geo: [-81.10, 32.08] },
+        { day: 2, name: "Atlanta", state: "GA", note: "Sorted at the regional hub", geo: [-84.39, 33.75] },
+        { day: 3, name: "Nashville", state: "TN", note: "On the truck north", geo: [-86.78, 36.16] },
+        { day: 4, name: "Louisville", state: "KY", note: "Out of the last hub", geo: [-85.76, 38.25] },
+        { day: 5, name: "Columbus", state: "OH", note: "Out for delivery", geo: [-83.00, 39.96] }
+      ]
+    }
+  },
+
   cities: [
     {
-      id: "savannah", name: "Savannah", state: "GA", month: "December 2026", boxNo: 14, current: true,
+      id: "savannah", geo: [-81.10, 32.08], name: "Savannah", state: "GA", month: "December 2026", boxNo: 14, current: true,
       photo: "savannah", photoAlt: "A fountain in a Savannah square framed by live oaks hung with Spanish moss",
       url: "cities/savannah.html",
       blurb: "Twenty-two shaded squares, a working riverfront and a food culture built on Lowcountry kitchens."
     },
     {
-      id: "tucson", name: "Tucson", state: "AZ", month: "November 2026", boxNo: 13,
+      id: "tucson", geo: [-110.97, 32.22], name: "Tucson", state: "AZ", month: "November 2026", boxNo: 13,
       photo: "tucson", photoAlt: "Saguaro cactus in front of a desert mountain range near Tucson",
       url: "cities/tucson.html",
       blurb: "Sonoran desert flavors: prickly pear, mesquite and chiles roasted over open flame."
     },
     {
-      id: "duluth", name: "Duluth", state: "MN", month: "October 2026", boxNo: 12,
+      id: "duluth", geo: [-92.10, 46.78], name: "Duluth", state: "MN", month: "October 2026", boxNo: 12,
       photo: "duluth", photoAlt: "Duluth's harbor and lift bridge seen through autumn trees",
       url: "cities/duluth.html",
       blurb: "A port city on Lake Superior, built for cold water, wool and long autumns."
     },
     {
-      id: "new-orleans", name: "New Orleans", state: "LA", month: "September 2026", boxNo: 11,
+      id: "new-orleans", geo: [-90.07, 29.95], name: "New Orleans", state: "LA", month: "September 2026", boxNo: 11,
       photo: "neworleans", photoAlt: "A French Quarter building with iron balconies in New Orleans",
       url: "cities/new-orleans.html",
       blurb: "Chicory coffee, brass bands and recipes passed down through Creole kitchens."

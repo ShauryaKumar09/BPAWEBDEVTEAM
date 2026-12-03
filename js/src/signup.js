@@ -14,6 +14,7 @@ export function initSignup() {
   const params = new URLSearchParams(location.search);
   const plan = params.get("plan");
   if (plan && PLANS[plan]) form.querySelector(`input[name=plan][value="${plan}"]`).checked = true;
+  if (params.get("who") === "gift") form.querySelector('input[name=who][value="gift"]').checked = true;
   if (params.get("billing") === "annual") form.querySelector('input[name=billing][value="annual"]').checked = true;
 
   const val = (name) => (form.elements[name] && form.elements[name].value ? form.elements[name].value.trim() : "");

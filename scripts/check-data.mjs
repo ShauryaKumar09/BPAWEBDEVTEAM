@@ -24,5 +24,19 @@ for (const f of used) {
 }
 for (const c of d.cities) if (!existsSync(c.url)) errors.push(`city page missing: ${c.url}`);
 
+// Map positions and the demo member used by the route map and account.html.
+const isGeo = (g) => Array.isArray(g) && g.length === 2 && g[0] > -125 && g[0] < -66 && g[1] > 24 && g[1] < 50;
+for (const c of d.cities) if (!isGeo(c.geo)) errors.push(`city ${c.id}: missing or bad geo [lon, lat]`);
+const m = d.member;
+if (!m) errors.push("member is missing");
+else {
+  if (!isGeo(m.home && m.home.geo)) errors.push("member.home.geo missing or bad");
+  for (const id of m.received) if (!cityIds.has(id)) errors.push(`member.received: unknown city ${id}`);
+  const stops = (m.shipment && m.shipment.stops) || [];
+  if (stops.length < 2) errors.push("member.shipment needs at least 2 stops");
+  stops.forEach((s, i) => { if (!isGeo(s.geo)) errors.push(`shipment stop ${i + 1}: bad geo`); });
+  if (!(m.shipment.day >= 1 && m.shipment.day <= stops.length)) errors.push("member.shipment.day is out of range");
+}
+
 if (errors.length) { console.error("check-data: FAIL\n  " + errors.join("\n  ")); process.exit(1); }
 console.log(`check-data: OK (${d.cities.length} cities, ${d.makers.length} makers, ${d.products.length} products, ${d.photos.length} credits)`);

@@ -1,0 +1,24 @@
+@use "../abstracts" as *;
+
+// Route map with a moving truck (js/src/route.js), plus its text timeline.
+.route { display: grid; gap: sp(5); }
+.route__summary { font-weight: 600; }
+.route__map svg { display: block; width: 100%; height: auto; overflow: hidden; border-radius: 10px; }
+.route__land { fill: $sand; stroke: $forest; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.section--sand .route__land { fill: $paper; }
+.route__path { fill: none; stroke: $ink-3; stroke-width: 3; stroke-dasharray: 2 9; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.route__done { fill: none; stroke: $rust; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 0 1; }
+.route__stop { fill: $paper; stroke: $forest; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.route__stop--end { fill: $rust; stroke: $paper; stroke-width: 3; }
+.route__label { font-family: $font-body; font-size: 20px; font-weight: 700; fill: $forest; paint-order: stroke; stroke: $paper; stroke-width: 5px; stroke-linejoin: round; }
+
+.route__timeline {
+  display: grid; gap: sp(2); font-size: $fs-sm;
+  li { display: grid; grid-template-columns: 4.5em 1fr; column-gap: sp(3); padding-left: sp(4); border-left: 3px solid $line; }
+  .is-done { border-color: $rust; }
+  .is-now { border-color: $rust; background: rgba(180, 71, 31, .07); padding-block: sp(1); }
+  .is-next { color: $ink-3; }
+  .route__day { font-weight: 700; grid-row: span 2; }
+  .route__note { color: $ink-3; }
+}
+@include up(tablet) { .hiw-route .route__timeline { grid-template-columns: repeat(5, 1fr); li { grid-template-columns: 1fr; } .route__day { grid-row: auto; } } }

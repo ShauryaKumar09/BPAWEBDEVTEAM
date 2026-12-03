@@ -1,0 +1,41 @@
+@use "../abstracts" as *;
+
+// Demo member account page (account.html).
+.dash-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: sp(6);
+  h1 { @include display($fs-2xl); } }
+.dash-plan { color: $ink-2; margin-top: sp(2); }
+.dash-grid { display: grid; gap: sp(6); margin-top: sp(10);
+  > * { min-width: 0; }
+  @include up(tablet) { grid-template-columns: 5fr 7fr; } }
+.panel { background: $white; border: 1px solid $line; border-radius: $radius-card; padding: sp(6);
+  h2 { font-family: $font-display; font-weight: 400; font-size: 1.75rem; line-height: 1.15; margin-bottom: sp(4); }
+  &--wide { grid-column: 1 / -1; } }
+.panel__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: sp(4); }
+.dash-skip[aria-pressed="true"] { background: $sand; }
+
+.dash-ratings { display: grid; gap: sp(3); grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+.stars { border: 1px solid $line; border-radius: $radius-field; padding: sp(3) sp(4);
+  legend { float: left; width: 100%; display: grid; font-size: $fs-sm; margin-bottom: sp(2); span { font-size: $fs-xs; color: $ink-3; } }
+  &__row { clear: both; display: flex; gap: 2px; }
+  label { cursor: pointer; width: 32px; height: 32px; display: grid; place-items: center; position: relative; }
+  // Star shape drawn with a mask so it follows the checked state.
+  label::before { content: ""; width: 24px; height: 24px; background: $sand-line;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.6 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z'/%3E%3C/svg%3E") center / contain no-repeat; }
+  input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  // dashboard.js marks every star up to the chosen one with .is-lit.
+  .is-lit::before { background: $rust; }
+  label:hover::before { background: $tan; }
+  label:has(input:focus-visible) { @include focus-ring; border-radius: 6px; }
+}
+
+.passport { display: grid; gap: sp(3); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.stamp { display: grid; gap: 4px; place-content: center; text-align: center; min-height: 120px; padding: sp(4);
+  border: 2px dashed $rust-text; border-radius: 12px; color: $rust-text; text-decoration: none; background: rgba(180, 71, 31, .04);
+  transform: rotate(-2deg); transition: transform $dur $ease;
+  &:hover { transform: rotate(0) scale(1.03); }
+  li:nth-child(even) & { transform: rotate(2deg); }
+  &__city { font-family: $font-display; font-size: 1.5rem; line-height: 1; }
+  &__meta { font-size: $fs-xs; font-weight: 700; }
+  &--open { border-color: $sand-line; color: $ink-3; background: transparent; }
+}
+.dash-reset { margin-top: sp(10); display: flex; flex-wrap: wrap; align-items: center; gap: sp(4); color: $ink-3; font-size: $fs-sm; }
