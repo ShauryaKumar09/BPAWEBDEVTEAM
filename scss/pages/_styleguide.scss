@@ -1,4 +1,0 @@
-@use "../abstracts" as *;
-.sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: sp(4);
-  div { border: 1px solid $line; border-radius: $radius-card; overflow: hidden; font-size: $fs-sm; }
-  span { display: block; height: 72px; } p { padding: sp(3); } }
