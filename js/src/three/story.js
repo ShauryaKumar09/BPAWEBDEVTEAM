@@ -87,6 +87,20 @@ export function initStory(host) {
   target.y = L.target;
   camera.position.set(...L.cam);
 
+  // "Skip the intro" jumps straight past the story. A smooth scroll would race through every scene.
+  const skip = host.querySelector(".story__skip");
+  if (skip) skip.addEventListener("click", (e) => {
+    const dest = document.querySelector(skip.getAttribute("href"));
+    if (!dest) return;
+    e.preventDefault();
+    const header = document.querySelector(".site-header");
+    const top = dest.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0);
+    window.scrollTo({ top, behavior: "instant" });
+    if (!dest.hasAttribute("tabindex")) dest.setAttribute("tabindex", "-1");
+    dest.focus({ preventScroll: true });
+    history.replaceState(null, "", skip.getAttribute("href"));
+  });
+
   const caps = [...host.querySelectorAll(".story__cap")];
   const tl = gsap.timeline({ defaults: { ease: "power2.inOut" }, paused: true });
   const capIn = (i, at) => {
