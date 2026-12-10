@@ -34,7 +34,9 @@
 }
 
 .story__map {
-  position: absolute; z-index: 1; right: max(#{sp(6)}, 5vw); top: 50%; width: min(46vw, 640px); margin-top: calc(min(46vw, 640px) * -.42);
+  // Fits the stage both ways and is centered vertically (GSAP sets yPercent: -50 on wide screens).
+  position: absolute; z-index: 1; right: max(#{sp(6)}, 5vw); top: 50%;
+  width: min(46vw, 640px, calc((100svh - #{$header-h} - #{sp(16)}) * var(--map-r, 1)));
   opacity: 0; visibility: hidden;
   svg { display: block; width: 100%; height: auto; overflow: hidden; border-radius: 18px; background: $paper; border: 1px solid $line; box-shadow: 0 30px 60px -30px rgba(30, 42, 35, .35); }
   .land { fill: $sand; stroke: $forest; stroke-width: 1; stroke-linejoin: round; }

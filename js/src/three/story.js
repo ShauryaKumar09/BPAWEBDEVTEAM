@@ -67,10 +67,14 @@ export function initStory(host) {
   const ship = data.member.shipment, stops = ship.stops, last = stops[stops.length - 1];
   const mapEl = host.querySelector(".story__map");
   mapEl.innerHTML = mapSVG(stops);
+  // The map card is sized by width and height in CSS; it needs the map's aspect ratio for that.
+  const vb = mapEl.querySelector("svg").viewBox.baseVal;
+  mapEl.style.setProperty("--map-r", (vb.width / vb.height).toFixed(3));
   const route = host.querySelector("[data-story-route]");
   if (route) route.textContent = `The box leaves ${stops[0].name} on day 1 and reaches ${last.name}, ${last.state} on day ${stops.length}, by way of ${stops.slice(1, -1).map((s) => s.name).join(", ")}.`;
   const truck = mapEl.querySelector(".truck"), done = mapEl.querySelector(".road-done");
 
+  const caps0 = [...host.querySelectorAll(".story__cap")];
   // Layout: wide screens keep the box right of the captions; phones center it above the caption band.
   const L = phone
     ? { x0: 0, cam: [0, 4.6, 12.5], target: -1.4, upTarget: 0.6, upCam: [0, 5.8, 14], endRig: [0, 3.2, -1], endScale: 0.001 }
@@ -82,6 +86,20 @@ export function initStory(host) {
     const capsRight = host.querySelector(".story__caps").getBoundingClientRect().right - stageEl.getBoundingClientRect().left;
     const centerPx = (Math.min(capsRight, W * 0.6) + W) / 2;
     L.x0 = Math.min(halfW - 3.1, Math.max(1.0, (centerPx / W * 2 - 1) * halfW));
+  }
+  // Wide screens, last scene: the box shrinks and sits centered in the empty space left of the map and
+  // above the captions. Cast a ray from the camera through that point onto the z = 0 plane.
+  if (!phone) {
+    const W = stageEl.clientWidth, SH = stageEl.clientHeight, sr = stageEl.getBoundingClientRect();
+    const capsR = host.querySelector(".story__caps").getBoundingClientRect();
+    const capTop = capsR.bottom - sr.top - caps0[caps0.length - 1].offsetHeight; // the map scene's caption
+    const mapLeft = mapEl.getBoundingClientRect().left - sr.left;
+    const px = (capsR.left - sr.left + mapLeft) / 2, py = capTop / 2;
+    camera.position.set(...L.cam); target.y = L.target; camera.lookAt(target); camera.updateMatrixWorld();
+    const ray = new Vector3((px / W) * 2 - 1, 1 - (py / SH) * 2, 0.5).unproject(camera).sub(camera.position);
+    const k = -camera.position.z / ray.z;
+    L.endScale = 0.5;
+    L.endRig = [camera.position.x + ray.x * k, camera.position.y + ray.y * k - (H * L.endScale) / 2, 0];
   }
   rig.position.x = L.x0;
   target.y = L.target;
@@ -158,6 +176,7 @@ export function initStory(host) {
   capIn(4, 5.6);
   tl.to(rig.position, { x: L.endRig[0], y: L.endRig[1], z: L.endRig[2], duration: 0.9 }, 5.6);
   tl.to(rig.scale, { x: L.endScale, y: L.endScale, z: L.endScale, duration: 0.9 }, 5.6);
+  if (!phone) gsap.set(mapEl, { yPercent: -50 });
   tl.fromTo(mapEl, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 5.8);
   const mp = (end) => ({ path: done, align: done, alignOrigin: [0.5, 0.5], start: 0, end });
   tl.fromTo(truck, { motionPath: mp(0) }, { motionPath: mp(1), duration: 1.4, ease: "power1.inOut", onUpdate() { done.style.strokeDasharray = `${this.progress()} 1`; } }, 6.1);
