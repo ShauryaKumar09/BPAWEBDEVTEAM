@@ -62,8 +62,12 @@
   .story__caps { width: auto; padding: sp(12) 6vw; display: grid; gap: sp(10); background: none; margin-top: 80vh; }
   .story__map { width: auto; max-width: 640px; margin: 0 6vw sp(16); }
 }
-.story.is-still .story__stage { height: auto; }
+.story.is-still .story__stage { height: auto; padding-top: 80vh; }
 .story.is-still canvas { position: absolute; top: 0; height: 80vh; }
+// Captions first, then the map, both below the still frame. The captions already name the items, so no labels.
+.story.is-still .story__caps { order: 1; margin-top: 0; }
+.story.is-still .story__map { order: 2; }
+.story.is-still .story__tags { display: none; }
 
 // No WebGL: the kraft-box photo fills the stage behind the first caption; other scenes become text.
 .story.no-webgl {
@@ -93,3 +97,9 @@
   span { font-size: $fs-xs; color: $ink-3; }
 }
 .viewer.no-webgl .viewer__stage { display: none; }
+
+// Phones: the phone camera keeps the box in the upper part of the frame, so the still frame can be shorter.
+@include down(tablet) {
+  .story.is-still .story__stage { padding-top: 58vh; }
+  .story.is-still canvas { height: 58vh; }
+}

@@ -50,7 +50,8 @@ export function createStage(canvas, host, { fov = 32, small = false } = {}) {
   const stage = { renderer, scene, camera, target, rig, onResize: null, onFrame: null };
 
   stage.resize = () => {
-    const w = host.clientWidth, h = host.clientHeight;
+    // Measure the canvas, not the host: in the still layout the host grows taller than the canvas.
+    const w = canvas.clientWidth || host.clientWidth, h = canvas.clientHeight || host.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
