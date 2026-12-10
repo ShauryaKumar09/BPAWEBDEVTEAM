@@ -87,34 +87,23 @@ export function initStory(host) {
   target.y = L.target;
   camera.position.set(...L.cam);
 
-  // "Skip the intro" collapses the story into its still layout (the reduced-motion one), then
-  // brings that still frame into view. Scrolling past 600vh would race through every scene.
-  let trigger = null;
+  // "Skip the intro" jumps straight past the story to How it works, in one step.
+  // A smooth scroll would race through every scene on the way down.
   const skip = host.querySelector(".story__skip");
-  const collapse = (e) => {
-    if (host.classList.contains("is-still")) return; // already still: the plain anchor link is enough
+  if (skip) skip.addEventListener("click", (e) => {
+    const dest = document.querySelector(skip.getAttribute("href"));
+    if (!dest) return;
     e.preventDefault();
-    if (trigger) { trigger.kill(); trigger = null; }
-    stage.animate = false;
-    tl.progress(0.47);
-    rig.position.x = 0; rig.rotation.set(0, 0, 0);
-    if (phone) target.y = 2.0; // phones: aim at the open box, not the low first-screen framing
-    host.classList.add("is-still");
-    skip.hidden = true;
-    requestAnimationFrame(() => {
-      stage.resize(); placeTags(); stage.render();
-      ScrollTrigger.refresh();
-      const header = document.querySelector(".site-header");
-      const top = host.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0);
-      const html = document.documentElement, prev = html.style.scrollBehavior;
-      html.style.scrollBehavior = "auto";
-      window.scrollTo(0, top);
-      html.style.scrollBehavior = prev;
-      if (!host.hasAttribute("tabindex")) host.setAttribute("tabindex", "-1");
-      host.focus({ preventScroll: true });
-    });
-  };
-  if (skip) skip.addEventListener("click", collapse);
+    const header = document.querySelector(".site-header");
+    const top = dest.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0);
+    const html = document.documentElement, prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = "auto";
+    window.scrollTo(0, top);
+    html.style.scrollBehavior = prev;
+    if (!dest.hasAttribute("tabindex")) dest.setAttribute("tabindex", "-1");
+    dest.focus({ preventScroll: true });
+    history.replaceState(null, "", skip.getAttribute("href"));
+  });
 
   const caps = [...host.querySelectorAll(".story__cap")];
   const tl = gsap.timeline({ defaults: { ease: "power2.inOut" }, paused: true });
@@ -195,6 +184,6 @@ export function initStory(host) {
     rig.rotation.x = tilt.x; rig.rotation.y = tilt.y;
     placeTags(t);
   };
-  trigger = ScrollTrigger.create({ trigger: host, start: "top top", end: "bottom bottom", scrub: 0.8, animation: tl });
+  ScrollTrigger.create({ trigger: host, start: "top top", end: "bottom bottom", scrub: 0.8, animation: tl });
   printed.then(() => stage.start());
 }
