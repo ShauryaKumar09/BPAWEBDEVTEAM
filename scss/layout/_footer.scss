@@ -12,15 +12,3 @@
   li a { display: inline-block; padding-block: sp(1); min-height: 32px; }
   &__base { border-top: 1px solid $forest-line; padding-block: sp(6) sp(8); display: flex; justify-content: space-between; gap: sp(4); flex-wrap: wrap; font-size: $fs-xs; }
 }
-.newsletter {
-  background: $forest; color: $paper; border-bottom: 1px solid $forest-line;
-  &__inner { padding-block: sp(24); text-align: center; display: flex; flex-direction: column; align-items: center; gap: sp(6); }
-  h2 { max-width: 14em; }
-  p { color: $on-dark-2; }
-  form { width: 100%; max-width: 480px; }
-  .field-row { display: flex; gap: sp(2); flex-wrap: wrap; }
-  input { flex: 1; min-width: 220px; min-height: 52px; border-radius: $radius-control; border: 1px solid #6A7870; background: transparent; color: $paper; padding: 0 sp(5);
-    &::placeholder { color: #A9B2AB; } &[aria-invalid="true"] { border-color: #F0A08A; } }
-  .field-error { color: #F7B9A6; text-align: left; margin-top: sp(2); font-size: $fs-sm; }
-  .form-done { font-size: $fs-md; color: $paper; }
-}
