@@ -87,22 +87,33 @@ export function initStory(host) {
   target.y = L.target;
   camera.position.set(...L.cam);
 
-  // "Skip the intro" jumps straight past the story to How it works, in one step.
-  // A smooth scroll would race through every scene on the way down.
+  // "Skip the intro" scrolls smoothly to the map scene without playing the box animation on the way:
+  // the scroll link is paused, the stage fades to the map scene, then the page glides there.
+  let trigger = null, skipping = false;
+  const MAP_AT = 6.5; // seconds into the timeline: box aside, map fully in, truck just leaving Savannah
   const skip = host.querySelector(".story__skip");
   if (skip) skip.addEventListener("click", (e) => {
-    const dest = document.querySelector(skip.getAttribute("href"));
-    if (!dest) return;
+    if (!trigger) return; // still layout: the plain anchor link is enough
     e.preventDefault();
-    const header = document.querySelector(".site-header");
-    const top = dest.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0);
-    const html = document.documentElement, prev = html.style.scrollBehavior;
-    html.style.scrollBehavior = "auto";
-    window.scrollTo(0, top);
-    html.style.scrollBehavior = prev;
-    if (!dest.hasAttribute("tabindex")) dest.setAttribute("tabindex", "-1");
-    dest.focus({ preventScroll: true });
-    history.replaceState(null, "", skip.getAttribute("href"));
+    if (skipping) return;
+    skipping = true;
+    const p = MAP_AT / tl.duration();
+    const y = trigger.start + (trigger.end - trigger.start) * p;
+    trigger.disable(false);
+    gsap.to(stageEl, { autoAlpha: 0, duration: 0.15, onComplete() {
+      tl.progress(p);
+      stage.render();
+      gsap.to(stageEl, { autoAlpha: 1, duration: 0.25 });
+      window.scrollTo({ top: y, behavior: "smooth" });
+      const t0 = performance.now();
+      const settle = () => {
+        if (Math.abs(window.scrollY - y) > 2 && performance.now() - t0 < 2500) return requestAnimationFrame(settle);
+        trigger.enable(false, false);
+        trigger.update();
+        skipping = false;
+      };
+      requestAnimationFrame(settle);
+    } });
   });
 
   const caps = [...host.querySelectorAll(".story__cap")];
@@ -184,6 +195,6 @@ export function initStory(host) {
     rig.rotation.x = tilt.x; rig.rotation.y = tilt.y;
     placeTags(t);
   };
-  ScrollTrigger.create({ trigger: host, start: "top top", end: "bottom bottom", scrub: 0.8, animation: tl });
+  trigger = ScrollTrigger.create({ trigger: host, start: "top top", end: "bottom bottom", scrub: 0.8, animation: tl });
   printed.then(() => stage.start());
 }
