@@ -73,8 +73,8 @@ export function initStory(host) {
 
   // Layout: wide screens keep the box right of the captions; phones center it above the caption band.
   const L = phone
-    ? { x0: 0, cam: [0, 4.6, 12.5], target: -1.4, upTarget: 0.6, upCam: [0, 5.8, 14], endRig: [0, -4.5, 0], endScale: 0.5 }
-    : { x0: 1.35, cam: [0, 4.2, 9.5], target: 1.2, upTarget: 2.45, upCam: [0, 5.4, 10.8], endRig: [-2.3, 1.1, 0], endScale: 0.62 };
+    ? { x0: 0, cam: [0, 4.6, 12.5], target: -1.4, upTarget: 0.6, upCam: [0, 5.8, 14], endRig: [0, 3.2, -1], endScale: 0.001 }
+    : { x0: 1.35, cam: [0, 4.2, 9.5], target: 1.2, upTarget: 2.45, upCam: [0, 5.4, 10.8], endRig: [3.6, 0.2, -1], endScale: 0.001 };
   // Wide screens: center the box in the empty space between the captions and the stage's right edge.
   if (!phone) {
     const W = stageEl.clientWidth, H = stageEl.clientHeight;
@@ -154,7 +154,7 @@ export function initStory(host) {
   tl.to(lid.rotation, { x: 0, z: 0, duration: 0.6 }, 4.9);
   tl.to(target, { y: L.target, duration: 0.8 }, 4.9);
   tl.to(camera.position, { y: L.cam[1], z: L.cam[2], duration: 0.8 }, 4.9);
-  // The box steps aside; the map arrives and the truck drives.
+  // The box shrinks away into the map (onto the truck); the map arrives and the truck drives.
   capIn(4, 5.6);
   tl.to(rig.position, { x: L.endRig[0], y: L.endRig[1], z: L.endRig[2], duration: 0.9 }, 5.6);
   tl.to(rig.scale, { x: L.endScale, y: L.endScale, z: L.endScale, duration: 0.9 }, 5.6);
