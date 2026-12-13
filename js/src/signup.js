@@ -1,3 +1,4 @@
+import { currentBox } from "./calendar.js";
 import { $, $$, data, esc, cityById } from "./util.js";
 import { PLANS } from "./plans.js";
 import { loadAccount, saveAccount, accountLink } from "./account-store.js";
@@ -97,12 +98,12 @@ export function initSignup() {
     const gift = picked("who") === "gift";
     const order = { plan: picked("plan"), billing: picked("billing"), town: val("town"), state: val("state").toUpperCase() };
     const account = loadAccount();
-    if (gift) account.gifts = [...account.gifts, { ...order, to: val("name") }];
-    else Object.assign(account, { member: { ...order, name: val("name") }, skipped: false, ratings: {} });
+    if (gift) account.gifts = [...account.gifts, { ...order, to: val("name"), firstBox: currentBox().key }];
+    else Object.assign(account, { member: { ...order, name: val("name"), firstBox: currentBox().key }, stamped: false, skipped: "", ratings: {} });
     saveAccount(account);
     $("#done-title").textContent = gift ? "Your gift is ordered." : "You're in.";
     $("#done-who").textContent = gift ? `${val("name")}'s first box` : "Your first box";
-    $("#done-ships").textContent = data().shipping.ships;
+    $("#done-ships").textContent = currentBox().ships;
     $("#done-account").href = accountLink(account);
     $("#done-plan").textContent = `${$("#sum-plan").textContent} (${$("#sum-billing").textContent.toLowerCase()})`;
     $("#done-city").textContent = `${cityById(data().currentCity).name}, ${cityById(data().currentCity).state}`;

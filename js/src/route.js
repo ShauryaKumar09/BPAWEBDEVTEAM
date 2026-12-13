@@ -2,7 +2,7 @@ import { esc } from "./util.js";
 import { MAP_W, US_PATH, project } from "./us-map.js";
 
 // Route map on the account page: the stops between this month's city and the member's town.
-// The box waits at its first stop. "Play the trip" drives the truck to the door and steps through the timeline,
+// The box waits at stop number `start`. "Play the trip" drives the truck to the door and steps through the timeline,
 // which carries the same information as the map in text. A stop without a geo (Alaska, Hawaii) is in the timeline only.
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -14,7 +14,7 @@ const TRUCK =
   `<text x="14" y="17" text-anchor="middle" font-size="7" font-weight="700" fill="#1E2A23">M</text>` +
   `<circle cx="9" cy="24" r="4" fill="#1E2A23"/><circle cx="34" cy="24" r="4" fill="#1E2A23"/></g>`;
 
-export function drawRoute(host, stops, summary) {
+export function drawRoute(host, stops, { summary, start, onArrive }) {
   const onMap = stops.filter((s) => s.geo);
   const pts = onMap.map((s) => project(s.geo));
   const first = pts[0], end = pts[pts.length - 1];
@@ -45,7 +45,7 @@ export function drawRoute(host, stops, summary) {
     label(first, onMap[0].name, !homeIsSouth) +
     label(end, onMap[onMap.length - 1].name, homeIsSouth) +
     `<g class="route__truck"><g transform="scale(${k.toFixed(2)})">${TRUCK}</g></g></svg></div>` +
-    `<div><button class="btn btn--line btn--sm" type="button">Play the trip</button></div>` +
+    `<div><button class="btn btn--line btn--sm" type="button">Play the trip</button> <span class="route__arrived" role="status"></span></div>` +
     `<ol class="route__timeline" aria-label="Delivery timeline">` +
     stops.map((s) => `<li><span class="route__day">Day ${s.day}</span> <strong>${esc(s.name)}, ${esc(s.state)}</strong> <span class="route__note">${esc(s.note)}</span></li>`).join("") +
     `</ol>`;
@@ -65,18 +65,21 @@ export function drawRoute(host, stops, summary) {
     });
   };
 
+  const arrived = host.querySelector(".route__arrived");
   let frame = 0;
   host.querySelector("button").addEventListener("click", (e) => {
     cancelAnimationFrame(frame);
     e.currentTarget.textContent = "Play it again";
-    if (reduced()) return place(1);
+    if (reduced()) { place(1); onArrive(arrived); return; }
+    arrived.textContent = "";
     const t0 = performance.now(), ms = 5000;
     const step = (now) => {
       const t = Math.min(1, Math.max(0, (now - t0) / ms));
       place(t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
       if (t < 1) frame = requestAnimationFrame(step);
+      else onArrive(arrived);
     };
     frame = requestAnimationFrame(step);
   });
-  place(0);
+  place(at[Math.min(start, at.length - 1)]);
 }

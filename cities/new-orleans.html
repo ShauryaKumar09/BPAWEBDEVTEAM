@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>New Orleans, Louisiana · September box · Marlowby</title>
-  <meta name="description" content="Marlowby's September 2026 box from New Orleans, Louisiana: the makers, the products and the stories behind them.">
+  <title>New Orleans, Louisiana box · Marlowby</title>
+  <meta name="description" content="Marlowby's box from New Orleans, Louisiana: the makers, the products and the stories behind them.">
   <meta name="theme-color" content="#1E2A23">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/main.css?v=11">
+  <link rel="stylesheet" href="../css/main.css?v=12">
 </head>
 <body data-nav="cities">
 <!-- chrome:header -->
 <a class="skip-link" href="#content">Skip to content</a>
-<div class="announce">December's city is revealed: Savannah, Georgia. Order by Dec 15 to get it. <a href="../cities/savannah.html">See the box</a></div>
+<div class="announce"><span data-date="{month}'s city is revealed: Savannah, Georgia. Order by {deadline} to get it.">This month's city is Savannah, Georgia. Order by the 15th to get it.</span> <a href="../cities/savannah.html">See the box</a></div>
 <header class="site-header">
   <div class="wrap site-header__bar">
     <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
@@ -72,7 +72,7 @@
     <picture class="hero__img"><source type="image/webp" srcset="../assets/img/neworleans-800.webp 800w, ../assets/img/neworleans-1600.webp 1600w" sizes="100vw"><img src="../assets/img/neworleans-1600.jpg" alt="A French Quarter building with iron balconies in New Orleans" width="1600" height="1600" fetchpriority="high"></picture>
     <div class="hero__shade"></div>
     <div class="wrap hero__content">
-      <p class="rise" style="font-weight:600">Box 11 · September 2026</p>
+      <p class="rise" style="font-weight:600">Box 11<span data-date=" · {monthYear}" data-ago="3"></span></p>
       <h1 id="city-title" class="rise rise-2">New Orleans, Louisiana</h1>
     </div>
   </section>
@@ -80,7 +80,7 @@
   <section class="section" aria-labelledby="shipped-title">
     <div class="wrap">
       <div class="notice split" style="gap:24px">
-        <div><h2 id="shipped-title" class="h-small">This box has shipped</h2><p class="muted">The New Orleans box went out in September 2026. This month we're in Savannah, Georgia.</p></div>
+        <div><h2 id="shipped-title" class="h-small">This box has shipped</h2><p class="muted"><span data-date="The New Orleans box went out in {monthYear}." data-ago="3">The New Orleans box has gone out.</span> This month we're in Savannah, Georgia.</p></div>
         <div class="btn-row" style="justify-content:flex-end"><a class="btn btn--dark" href="savannah.html">See the Savannah box</a></div>
       </div>
     </div>
@@ -91,7 +91,7 @@
       <h2 id="story-title">Coffee, brass and Creole kitchens</h2>
       <div class="prose">
         <p class="lede">New Orleans grew up near the mouth of the Mississippi, mixing French, Spanish, African and Caribbean traditions. Its music and food are both made to be shared.</p>
-        <p>September's box paired a chicory dark roast with a 7-inch single recorded live by a Tremé brass band.</p>
+        <p>This box paired a chicory dark roast with a 7-inch single recorded live by a Tremé brass band.</p>
       </div>
     </div>
   </section>
@@ -148,8 +148,8 @@
     <span>© 2027 Marlowby</span>
   </div>
 </footer>
-<script src="../js/data.js?v=3"></script>
-<script src="../js/site.js?v=4"></script>
+<script src="../js/data.js?v=4"></script>
+<script src="../js/site.js?v=5"></script>
 <!-- /chrome:footer -->
 </body>
 </html>

@@ -1,3 +1,4 @@
+import { cityMonth } from "./calendar.js";
 import { $, data, esc, root, cityLabel, makerById } from "./util.js";
 
 // Site search in a <dialog>: grouped results, arrow keys and Enter, Escape returns focus to the opener.
@@ -26,8 +27,8 @@ export function initSearch() {
   function results(q) {
     const d = data();
     const cities = d.cities
-      .filter((c) => has(q, c.name, c.state, c.blurb, c.month))
-      .map((c) => ({ href: r + c.url, title: `${c.name}, ${c.state}`, sub: c.month + (c.current ? " · this month's box" : "") }));
+      .filter((c) => has(q, c.name, c.state, c.blurb, cityMonth(c)))
+      .map((c) => ({ href: r + c.url, title: `${c.name}, ${c.state}`, sub: cityMonth(c) + (c.current ? " · this month's box" : "") }));
     const makers = d.makers
       .filter((m) => has(q, m.name, m.category, m.line, cityLabel(m.city)))
       .map((m) => ({ href: `${r}maker.html?id=${m.id}`, title: m.name, sub: `${m.category} · ${cityLabel(m.city)}` }));

@@ -12,6 +12,8 @@
 .route__stop--end { fill: $rust; stroke: $paper; stroke-width: 3; }
 .route__label { font-family: $font-body; font-size: 20px; font-weight: 700; fill: $forest; paint-order: stroke; stroke: $paper; stroke-width: 5px; stroke-linejoin: round; }
 
+.route__arrived { margin-left: sp(3); font-weight: 600; }
+
 .route__timeline {
   display: grid; gap: sp(2); font-size: $fs-sm;
   li { display: grid; grid-template-columns: 4.5em 1fr; column-gap: sp(3); padding-left: sp(4); border-left: 3px solid $line; }

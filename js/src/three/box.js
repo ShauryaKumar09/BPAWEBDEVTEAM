@@ -1,4 +1,5 @@
 // The Marlowby shipping box: five kraft walls, a lift-off lid with twine, printed wordmark and city stamp.
+import { cityMonth } from "../calendar.js";
 import { Group, Mesh, BoxGeometry, PlaneGeometry, MeshStandardMaterial } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { C, canvasTex, kraft, twine, fontsReady } from "./textures.js";
@@ -79,7 +80,7 @@ export function buildBox(city) {
       g.lineWidth = 3; g.strokeRect(-184, -104, 368, 208);
       g.fillStyle = "rgba(138,58,26,.9)"; g.textAlign = "center";
       g.font = `400 ${city.name.length > 9 ? 70 : 92}px Newsreader`; g.fillText(city.name, 0, 18);
-      g.font = "700 24px Manrope"; g.fillText(`${city.state} · ${city.month.toUpperCase()}`, 0, 72);
+      g.font = "700 24px Manrope"; g.fillText(`${city.state} · ${cityMonth(city).toUpperCase()}`, 0, 72);
     });
     const s = decal(stamp, 1.5, 1.5);
     s.position.set(W / 2 + 0.002, H * 0.5, 0.1); s.rotation.y = Math.PI / 2;

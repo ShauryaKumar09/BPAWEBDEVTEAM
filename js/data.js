@@ -6,9 +6,6 @@
 window.MARLOWBY = {
   currentCity: "savannah",
 
-  // This month's shipping dates, shown on the confirmation and account pages.
-  shipping: { month: "December 2026", nextMonth: "January 2027", ships: "December 18", arrives: "Tuesday, December 22" },
-
   // The example trip in the homepage story. Account pages work out their own route (js/src/places.js).
   exampleRoute: {
     stops: [
@@ -20,27 +17,28 @@ window.MARLOWBY = {
     ]
   },
 
+  // monthsAgo: 0 is the box on sale now. js/src/calendar.js turns it into a month and year.
   cities: [
     {
-      id: "savannah", geo: [-81.10, 32.08], name: "Savannah", state: "GA", month: "December 2026", boxNo: 14, current: true,
+      id: "savannah", geo: [-81.10, 32.08], name: "Savannah", state: "GA", monthsAgo: 0, boxNo: 14, current: true,
       photo: "savannah", photoAlt: "A fountain in a Savannah square framed by live oaks hung with Spanish moss",
       url: "cities/savannah.html",
       blurb: "Twenty-two shaded squares, a working riverfront and a food culture built on Lowcountry kitchens."
     },
     {
-      id: "tucson", geo: [-110.97, 32.22], name: "Tucson", state: "AZ", month: "November 2026", boxNo: 13,
+      id: "tucson", geo: [-110.97, 32.22], name: "Tucson", state: "AZ", monthsAgo: 1, boxNo: 13,
       photo: "tucson", photoAlt: "Saguaro cactus in front of a desert mountain range near Tucson",
       url: "cities/tucson.html",
       blurb: "Sonoran desert flavors: prickly pear, mesquite and chiles roasted over open flame."
     },
     {
-      id: "duluth", geo: [-92.10, 46.78], name: "Duluth", state: "MN", month: "October 2026", boxNo: 12,
+      id: "duluth", geo: [-92.10, 46.78], name: "Duluth", state: "MN", monthsAgo: 2, boxNo: 12,
       photo: "duluth", photoAlt: "Duluth's harbor and lift bridge seen through autumn trees",
       url: "cities/duluth.html",
       blurb: "A port city on Lake Superior, built for cold water, wool and long autumns."
     },
     {
-      id: "new-orleans", geo: [-90.07, 29.95], name: "New Orleans", state: "LA", month: "September 2026", boxNo: 11,
+      id: "new-orleans", geo: [-90.07, 29.95], name: "New Orleans", state: "LA", monthsAgo: 3, boxNo: 11,
       photo: "neworleans", photoAlt: "A French Quarter building with iron balconies in New Orleans",
       url: "cities/new-orleans.html",
       blurb: "Chicory coffee, brass bands and recipes passed down through Creole kitchens."

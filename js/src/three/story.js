@@ -1,5 +1,6 @@
 // Homepage box story: a pinned stage where scrolling opens the 3D box, raises this month's
 // items, packs them again, and hands off to a route map with a truck. Text lives in the HTML.
+import { cityMonth } from "../calendar.js";
 import { Vector3 } from "three";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -51,7 +52,7 @@ export function initStory(host) {
 
   // Text from data: step label, item list, labels that follow the items.
   const step = host.querySelector("[data-story-step]");
-  if (step) step.textContent = `${city.month.split(" ")[0]} · Box ${city.boxNo}`;
+  if (step) step.textContent = `${cityMonth(city).split(" ")[0]} · Box ${city.boxNo}`;
   const list = host.querySelector("[data-story-items]");
   if (list) list.innerHTML = items.map((it) => `<li>${esc(it.product.name)}, from ${esc(it.maker)}</li>`).join("");
   const makers = host.querySelector("[data-story-makers]");

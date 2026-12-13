@@ -28,13 +28,13 @@ for (const f of used) {
 }
 for (const c of d.cities) if (!existsSync(c.url)) errors.push(`city page missing: ${c.url}`);
 
-// Map positions, the homepage's example route and the shipping dates.
+// Map positions, the homepage's example route and each city's month.
 const isGeo = (g) => Array.isArray(g) && g.length === 2 && g[0] > -125 && g[0] < -66 && g[1] > 24 && g[1] < 50;
 for (const c of d.cities) if (!isGeo(c.geo)) errors.push(`city ${c.id}: missing or bad geo [lon, lat]`);
 const stops = (d.exampleRoute && d.exampleRoute.stops) || [];
 if (stops.length < 2) errors.push("exampleRoute needs at least 2 stops");
 stops.forEach((s, i) => { if (!isGeo(s.geo)) errors.push(`exampleRoute stop ${i + 1}: bad geo`); });
-for (const key of ["month", "nextMonth", "ships", "arrives"]) if (!(d.shipping && d.shipping[key])) errors.push(`shipping.${key} is missing`);
+d.cities.forEach((c) => { if (!Number.isInteger(c.monthsAgo)) errors.push(`city ${c.id}: monthsAgo is missing`); });
 
 if (errors.length) { console.error("check-data: FAIL\n  " + errors.join("\n  ")); process.exit(1); }
 console.log(`check-data: OK (${d.cities.length} cities, ${d.makers.length} makers, ${d.products.length} products, ${d.photos.length} credits)`);

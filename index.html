@@ -8,12 +8,12 @@
   <meta name="theme-color" content="#1E2A23">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/main.css?v=11">
+  <link rel="stylesheet" href="css/main.css?v=12">
 </head>
 <body data-nav="home">
 <!-- chrome:header -->
 <a class="skip-link" href="#content">Skip to content</a>
-<div class="announce">December's city is revealed: Savannah, Georgia. Order by Dec 15 to get it. <a href="cities/savannah.html">See the box</a></div>
+<div class="announce"><span data-date="{month}'s city is revealed: Savannah, Georgia. Order by {deadline} to get it.">This month's city is Savannah, Georgia. Order by the 15th to get it.</span> <a href="cities/savannah.html">See the box</a></div>
 <header class="site-header">
   <div class="wrap site-header__bar">
     <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
@@ -81,7 +81,7 @@
       <div class="story__map"></div>
       <div class="story__caps">
         <div class="story__cap">
-          <p class="story__step" data-story-step>December · Box 14</p>
+          <p class="story__step" data-story-step>Box 14</p>
           <h1 id="story-title">A new American city on your doorstep, every month</h1>
           <p>Small-batch goods from one city's independent makers. From <span class="num">$34</span> a box, with free shipping and no commitment. Scroll to open this month's box.</p>
           <div class="btn-row"><a class="btn btn--dark" href="cities/savannah.html">Get the Savannah box</a><a class="btn btn--line" href="#how-it-works">How it works</a></div>
@@ -100,7 +100,7 @@
       <li>Free U.S. shipping</li>
       <li>Skip or cancel anytime</li>
       <li>Makers paid upfront</li>
-      <li>New city on the 1st</li>
+      <li>New city every month</li>
     </ul>
   </div>
 
@@ -124,7 +124,7 @@
         </picture>
       </div>
       <div class="wrap stack" style="padding-block:96px;max-width:620px">
-        <h2 id="city-title">December: Savannah, Georgia</h2>
+        <h2 id="city-title"><span data-date="{month}: "></span>Savannah, Georgia</h2>
         <p class="lede">Twenty-two shaded squares, a working riverfront and a food culture built on Lowcountry kitchens. This box brings together six makers from four neighborhoods: a hot sauce bottler, a candle studio, a coffee roaster and more.</p>
         <p class="facts">Six makers, nine full-size items, over <span class="num">$90</span> in retail value.</p>
         <div class="btn-row">
@@ -250,9 +250,9 @@
     <span>© 2027 Marlowby</span>
   </div>
 </footer>
-<script src="js/data.js?v=3"></script>
-<script src="js/site.js?v=4"></script>
+<script src="js/data.js?v=4"></script>
+<script src="js/site.js?v=5"></script>
 <!-- /chrome:footer -->
-<script src="js/box3d.js?v=12"></script>
+<script src="js/box3d.js?v=13"></script>
 </body>
 </html>
