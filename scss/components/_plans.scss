@@ -2,14 +2,14 @@
 
 .plans { display: grid; grid-template-columns: 1fr; border: 1px solid $line; background: $white; border-radius: $radius-card; overflow: hidden;
   @include up(tablet) { grid-template-columns: repeat(3, 1fr); } }
-.plan { padding: sp(12) sp(10); display: flex; flex-direction: column; gap: sp(5);
+.plan { padding: sp(8) sp(6); @include up(phone) { padding: sp(12) sp(10); } display: flex; flex-direction: column; gap: sp(5);
   & + & { border-top: 1px solid $line; @include up(tablet) { border-top: 0; border-left: 1px solid $line; } }
   &__top { display: flex; justify-content: space-between; align-items: center; gap: sp(3); }
   h3 { font-size: $fs-lg; }
   &__desc { color: $ink-2; }
   &__price { font-family: $font-display; font-size: 3.5rem; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
   &__per { font-size: .9375rem; color: $ink-3; }
-  ul { display: flex; flex-direction: column; gap: sp(3); font-size: .9375rem; color: $ink-2; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: sp(3); font-size: .9375rem; color: $ink-2; }
   li { padding-left: sp(6); position: relative;
     &::before { content: ""; position: absolute; left: 2px; top: .45em; width: 10px; height: 5px; border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); } }
   .btn { margin-top: auto; }
@@ -23,4 +23,5 @@
   thead th { font-weight: 600; }
   .yes, .no { display: inline-block; width: 20px; height: 20px; }
   caption { text-align: left; padding-bottom: sp(4); font-weight: 600; } }
+@include down(phone) { .compare { font-size: .8125rem; th, td { padding: sp(3) sp(1); } th[scope="row"], thead th:first-child { padding-left: sp(3); } } }
 .table-scroll { overflow-x: auto; border: 1px solid $line; border-radius: $radius-card; }

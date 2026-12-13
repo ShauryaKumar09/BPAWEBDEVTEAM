@@ -31,6 +31,7 @@
   a { @include display(2.25rem); text-decoration: none; display: block; padding-block: sp(2); }
   a[aria-current="page"] { color: $rust; }
 }
+@include down(phone) { .announce__more { display: none; } }
 @include down(tablet) {
   .site-header__bar { grid-template-columns: auto 1fr auto; }
   .site-header__brand { justify-self: start; font-size: 1.625rem; }

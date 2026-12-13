@@ -1,6 +1,6 @@
 @use "../abstracts" as *;
 
-.section { padding-block: sp(20); @include up(tablet) { padding-block: sp(32); } }
+.section { padding-block: sp(14); @include up(phone) { padding-block: sp(20); } @include up(tablet) { padding-block: sp(32); } }
 .section--sand { background: $sand; }
 .section--white { background: $white; border-block: 1px solid $line; }
 .section--dark { background: $forest; color: $paper; .lede, .muted { color: $on-dark-2; } a:hover { color: $tan; } }
@@ -12,6 +12,8 @@
 .stack > * + * { margin-top: sp(6); }
 .grid-4 { display: grid; gap: sp(7); grid-template-columns: repeat(2, 1fr); @include up(tablet) { grid-template-columns: repeat(4, 1fr); } }
 .grid-3 { display: grid; gap: sp(8); grid-template-columns: 1fr; @include up(tablet) { grid-template-columns: repeat(3, 1fr); } }
+// Product and maker cards sit two to a row on phones, so a twelve-item list isn't an endless scroll.
+@include down(tablet) { .grid-3--pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: sp(7) sp(4); h3 { font-size: 1rem; line-height: 1.3; } } }
 .media { overflow: hidden; background: $line;
   picture { display: block; width: 100%; height: 100%; }
   img { width: 100%; height: 100%; object-fit: cover; } }
@@ -30,7 +32,7 @@
   p { font-size: $fs-md; color: #F3EEE6; max-width: 34em; }
   @include down(tablet) { &__shade { background: linear-gradient(0deg, rgba(18,22,19,.88) 0%, rgba(18,22,19,.5) 60%, rgba(18,22,19,.25) 100%); } }
 }
-.page-hero { padding-block: sp(20) sp(16); border-bottom: 1px solid $line;
+.page-hero { padding-block: sp(12) sp(10); @include up(phone) { padding-block: sp(20) sp(16); } border-bottom: 1px solid $line;
   h1 { @include display($fs-2xl); max-width: 16em; }
   .lede { margin-top: sp(6); } }
 .city-hero { position: relative; color: $paper; background: $forest; min-height: 520px; display: flex; align-items: flex-end;
@@ -50,4 +52,5 @@
 .plain-list { padding-left: sp(5); color: $ink-2; li + li { margin-top: sp(1); } }
 .notice { padding: sp(5) sp(6); border: 1px solid $line; border-radius: $radius-card; background: $white; }
 .prose .cite-list { list-style: none; padding-left: 0; li { padding-left: 2em; text-indent: -2em; overflow-wrap: anywhere; } }
+@include down(phone) { .section-head { margin-bottom: sp(8); } }
 .prose table { margin-top: sp(4); }

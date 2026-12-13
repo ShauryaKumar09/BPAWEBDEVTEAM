@@ -3,8 +3,9 @@
 .site-footer {
   background: $forest; color: $on-dark-2; font-size: $fs-sm;
   a { color: $on-dark-2; text-decoration: none; &:hover { color: $white; text-decoration: underline; } }
-  &__grid { display: grid; gap: sp(12); padding-block: sp(20) sp(14); grid-template-columns: 1fr;
-    @include up(phone) { grid-template-columns: 1fr 1fr; }
+  &__grid { display: grid; gap: sp(8); padding-block: sp(12) sp(8); grid-template-columns: 1fr 1fr;
+    > :first-child { grid-column: 1 / -1; @include up(tablet) { grid-column: auto; } }
+    @include up(phone) { gap: sp(12); padding-block: sp(20) sp(14); }
     @include up(tablet) { grid-template-columns: 2fr 1fr 1fr 1fr; } }
   &__brand { font-family: $font-display; font-size: 1.875rem; color: $paper; margin-bottom: sp(3); }
   &__head { color: $paper; font-weight: 600; margin-bottom: sp(4); }

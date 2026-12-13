@@ -82,7 +82,7 @@ const MODELS = {
 // Six places inside the box, and six places in an arc above it (wide and phone layouts).
 const REST = [[-0.75, 0.6], [0.1, 0.6], [0.7, -0.55], [-0.1, -0.1], [-0.55, -0.6], [0.78, 0.45]];
 const UP_WIDE = [[-2.55, 2.85, 0.6, 0.3], [-1.45, 3.45, 0.2, -0.2], [-0.2, 3.7, 0, 0.1], [0.5, 2.75, 1.5, 0], [1.15, 3.5, 0.2, 0.5], [2.2, 2.95, 0.5, -0.3]];
-const UP_PHONE = [[-1.05, 3.0, 0.8, 0.3], [0, 3.35, 0.5, -0.2], [1.05, 3.0, 0.8, 0.1], [-1.05, 4.55, 0.1, 0], [0, 4.85, 0, 0.5], [1.05, 4.55, 0.1, -0.3]];
+const UP_PHONE = [[-1.95, 2.75, 0.7, 0.3], [-1.2, 3.75, 0.2, -0.2], [-0.35, 2.75, 1.0, 0.1], [0.3, 3.85, 0, 0], [1.1, 2.75, 0.8, 0.5], [1.75, 3.7, 0.2, -0.3]];
 
 // The first six products of the city that have a model, as 3D groups with rest and raised positions.
 export function buildItems(products, makerName, { phone = false } = {}) {

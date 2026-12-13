@@ -6,3 +6,4 @@
     transition: background-color $dur-fast ease, color $dur-fast ease;
     &[aria-pressed="true"] { background: $forest; color: $paper; } }
 }
+@include down(phone) { .toggle button { padding-inline: sp(3); font-size: .875rem; white-space: nowrap; } }

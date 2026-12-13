@@ -44,7 +44,14 @@ export function initStory(host) {
   const stageEl = host.querySelector(".story__stage");
   const phone = stageEl.clientWidth / stageEl.clientHeight < 0.8;
 
-  const stage = createStage(host.querySelector("canvas"), stageEl, { fov: phone ? 46 : 32 });
+  // Phones: give the captions a band as tall as the tallest one, plus room for the announcement bar above the page.
+  if (phone) {
+    const fit = () => stageEl.style.setProperty("--caps-h", `${Math.max(...[...host.querySelectorAll(".story__cap")].map((c) => c.offsetHeight)) + 60}px`);
+    fit();
+    document.fonts.ready.then(fit);
+    window.addEventListener("resize", fit);
+  }
+  const stage = createStage(host.querySelector("canvas"), stageEl, { fov: 32 });
   const { camera, target, rig } = stage;
   const { box, lid, printed } = buildBox(city);
   rig.add(box);
@@ -79,7 +86,7 @@ export function initStory(host) {
   const caps0 = [...host.querySelectorAll(".story__cap")];
   // Layout: wide screens keep the box right of the captions; phones center it above the caption band.
   const L = phone
-    ? { x0: 0, cam: [0, 4.6, 12.5], target: -1.4, upTarget: 0.6, upCam: [0, 5.8, 14], endRig: [0, 3.2, -1], endScale: 0.001 }
+    ? { x0: 0, cam: [0, 4.2, 9.2], target: 0.95, upTarget: 2.25, upCam: [0, 5.2, 10.4], endRig: [0, 1.2, -1], endScale: 0.001 }
     : { x0: 1.35, cam: [0, 4.2, 9.5], target: 1.2, upTarget: 2.45, upCam: [0, 5.4, 10.8], endRig: [3.6, 0.2, -1], endScale: 0.001 };
   // Wide screens: center the box in the empty space between the captions and the stage's right edge.
   if (!phone) {
@@ -213,8 +220,7 @@ export function initStory(host) {
     // One still frame with the box open, then plain captions below it.
     host.classList.add("is-still");
     tl.progress(0.47);
-    if (phone) target.y = 2.0;
-    printed.then(() => { stage.resize(); placeTags(); stage.render(); });
+    printed.then(() => { stage.resize(); placeTags(); stage.render(); host.classList.add("is-live"); });
     return;
   }
 
@@ -228,5 +234,5 @@ export function initStory(host) {
     placeTags(t);
   };
   trigger = ScrollTrigger.create({ trigger: host, start: "top top", end: "bottom bottom", scrub: 0.8, animation: tl });
-  printed.then(() => stage.start());
+  printed.then(() => { stage.render(); stage.start(); host.classList.add("is-live"); });
 }

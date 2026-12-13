@@ -2,7 +2,7 @@
 // a "rig" group that tilts with the mouse, and a render loop that pauses off screen.
 import {
   WebGLRenderer, Scene, PerspectiveCamera, PMREMGenerator, DirectionalLight, HemisphereLight,
-  Mesh, PlaneGeometry, ShadowMaterial, Group, Vector3, SRGBColorSpace, ACESFilmicToneMapping, PCFShadowMap,
+  Mesh, PlaneGeometry, ShadowMaterial, Group, Vector3, SRGBColorSpace, ACESFilmicToneMapping, PCFShadowMap, VSMShadowMap,
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
@@ -15,12 +15,14 @@ export function hasWebGL() {
 
 export function createStage(canvas, host, { fov = 32, small = false } = {}) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 900 ? 2 : 1.5));
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.92;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFShadowMap;
+  // iPhone Safari can draw the PCF shadow as one grey slab across the floor; VSM doesn't use the feature behind that.
+  const phone = window.innerWidth < 900;
+  renderer.shadowMap.type = phone ? VSMShadowMap : PCFShadowMap;
 
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
@@ -86,5 +88,6 @@ export function createStage(canvas, host, { fov = 32, small = false } = {}) {
   }
 
   stage.resize();
+  if ("ResizeObserver" in window) new ResizeObserver(() => { stage.resize(); stage.render(); }).observe(canvas);
   return stage;
 }

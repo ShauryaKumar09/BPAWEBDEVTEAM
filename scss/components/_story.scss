@@ -47,11 +47,26 @@
   .stop text { font: 700 9px $font-body; fill: $forest; paint-order: stroke; stroke: $paper; stroke-width: 3px; }
 }
 
-// Phones: box above, captions in a band at the bottom, map near the top.
+// Before the 3D code starts, only the first caption shows; the timeline brings in the rest.
+@media (scripting: enabled) {
+  .story:not(.is-still):not(.no-webgl) .story__cap:not(:first-child) { opacity: 0; visibility: hidden; }
+}
+
+// Phones: the stage splits in two. The box and globe get the top, the captions get a band below that is as tall as
+// the tallest caption (story.js measures it into --caps-h), so they can never overlap.
 @include down(tablet) {
-  .story__caps { left: 0; right: 0; bottom: 0; width: auto; padding: sp(6) sp(5) sp(8); background: linear-gradient(0deg, $paper 72%, rgba(250, 247, 242, 0)); min-height: 42%; }
-  .story__cap { left: sp(5); right: sp(5); bottom: sp(8); h1, h2 { font-size: clamp(1.75rem, 7vw, 2.25rem); } p { font-size: 1rem; } }
-  .story__map { left: 5vw; right: 5vw; width: auto; top: sp(16); margin-top: 0; }
+  .story__stage { --caps-h: 21rem; }
+  .story__stage > canvas { height: calc(100% - var(--caps-h)); }
+  // A still of the closed box holds its place until the 3D one is drawn.
+  .story:not(.is-live):not(.no-webgl) .story__stage::before { content: ""; position: absolute; inset: 0 0 var(--caps-h); background: url("../assets/img/box-poster.webp") center / auto 100% no-repeat; }
+  .story__caps { left: 0; right: 0; bottom: 0; width: auto; height: var(--caps-h); }
+  .story__cap { left: sp(5); right: sp(5); top: 0; bottom: auto;
+    h1, h2 { font-size: clamp(1.75rem, 7.4vw, 2.25rem); }
+    p { font-size: 1rem; margin-top: sp(3); }
+    .btn-row { margin-top: sp(5); flex-wrap: nowrap; gap: sp(2); .btn { flex: 1 1 auto; padding-inline: sp(3); white-space: nowrap; } } }
+  .story__step { margin-bottom: sp(2) !important; }
+  .story__map { left: sp(5); right: sp(5); width: auto; top: sp(5); margin-top: 0;
+    &.globe { aspect-ratio: auto; height: calc(100% - var(--caps-h) - #{sp(10)}); } }
   .story__skip { top: sp(3); right: sp(3); }
   .story__tags { display: none; }
 }
@@ -67,7 +82,7 @@
 .story.is-still .story__stage { height: auto; padding-top: 80vh; }
 .story.is-still .story__stage > canvas { position: absolute; top: 0; height: 80vh; }
 // Captions first, then the map, both below the still frame. The captions already name the items, so no labels.
-.story.is-still .story__caps { order: 1; margin-top: 0; }
+.story.is-still .story__caps { order: 1; margin-top: 0; height: auto; }
 .story.is-still .story__map { order: 2; &.globe { position: relative; inset: auto; } }
 .story.is-still .story__tags { display: none; }
 
@@ -104,4 +119,21 @@
 @include down(tablet) {
   .story.is-still .story__stage { padding-top: 58vh; }
   .story.is-still .story__stage > canvas { height: 58vh; }
+}
+
+// Very small phones: smaller text and buttons so everything still fits one screen.
+@media (max-width: 359px) {
+  .story__cap { p:not(.story__step) { font-size: .9375rem; line-height: 1.45; } h1 { font-size: 1.5rem !important; }
+    .btn-row .btn { font-size: .8125rem; padding-inline: sp(2) !important; min-height: 46px; } }
+}
+
+// No JavaScript: the photo of the box, then every caption in order.
+@media (scripting: none) {
+  .story { height: auto; }
+  .story__stage { position: relative; top: 0; height: auto; }
+  .story__stage::before { display: none; }
+  .story__stage > canvas, .story__tags, .story__map, .story__skip { display: none; }
+  .story__photo { display: block; height: 45vh; img { width: 100%; height: 100%; object-fit: cover; } }
+  .story__caps { position: static; width: auto; height: auto; padding: sp(10) 6vw; display: grid; gap: sp(10); }
+  .story__cap { position: static; }
 }
