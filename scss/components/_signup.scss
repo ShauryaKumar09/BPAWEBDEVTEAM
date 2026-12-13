@@ -1,7 +1,8 @@
 @use "../abstracts" as *;
 
 .signup { display: grid; gap: sp(12); align-items: start; @include up(tablet) { grid-template-columns: 2fr 1fr; } }
-.progress { display: flex; gap: sp(2); margin-bottom: sp(12); counter-reset: step;
+.progress { display: flex; gap: sp(2); counter-reset: step;
+  .signup & { margin-bottom: sp(10); } // beats the list reset
   li { flex: 1; font-size: $fs-sm; color: $ink-3; padding-top: sp(3); border-top: 3px solid $line; }
   li[aria-current="step"] { color: $ink; font-weight: 600; border-top-color: $rust; }
   li.is-done { color: $ink-2; border-top-color: $forest; } }

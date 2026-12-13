@@ -17,5 +17,5 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   input { margin-top: 4px; width: 20px; height: 20px; accent-color: $forest; flex: none; }
   &:has(input:checked) { border-color: $forest; box-shadow: inset 0 0 0 1px $forest; }
   &:hover { border-color: $ink-3; }
-  strong { display: block; } span { color: $ink-2; font-size: $fs-sm; } }
+  strong { display: block; } > span > span { color: $ink-2; font-size: $fs-sm; } }
 .choices { display: grid; gap: sp(3); }

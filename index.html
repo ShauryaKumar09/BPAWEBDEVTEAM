@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#1E2A23">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/main.css?v=9">
+  <link rel="stylesheet" href="css/main.css?v=10">
 </head>
 <body data-nav="home">
 <!-- chrome:header -->
@@ -59,7 +59,7 @@
 <dialog class="search-dialog" aria-label="Search Marlowby" data-root="">
   <div class="search-dialog__top">
     <label class="visually-hidden" for="site-search">Search cities, makers and products</label>
-    <input id="site-search" type="search" placeholder="Search cities, makers, products" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <input id="site-search" type="text" enterkeyhint="search" placeholder="Search cities, makers, products" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <button class="icon-btn search-close" type="button" aria-label="Close search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
@@ -90,7 +90,7 @@
         <div class="story__cap"><p class="story__step">Six makers, one city</p><h2>Hot sauce, candles, coffee and more</h2><p data-story-makers>Small-batch goods from Savannah's independent makers.</p>
           <ul class="visually-hidden" data-story-items><li>Datil Pepper Hot Sauce, from Tybee Tide Hot Sauce</li><li>Live Oak Soy Candle, from Moss &amp; Marsh Candle Co.</li><li>Riverfront Blend, from Bay Street Roasters</li><li>Letterpress Square Postcards, from Forsyth Paper Goods</li><li>Copper Kettle Pecan Pralines, from Riverside Pralines</li><li>Datil Pepper Jelly, from Tybee Tide Hot Sauce</li></ul></div>
         <div class="story__cap"><p class="story__step">Packed</p><h2>Back in the box</h2><p>Each item travels with its maker's story card.</p></div>
-        <div class="story__cap"><p class="story__step">Five days</p><h2>From Savannah to your door</h2><p>The truck leaves the city on the 15th, and members can follow it stop by stop. <a href="account.html">See your box</a></p><p class="visually-hidden" data-story-route>The box leaves Savannah on day 1 and reaches Columbus, Ohio on day 5.</p></div>
+        <div class="story__cap"><p class="story__step">Five days</p><h2>From Savannah to your door</h2><p>The truck leaves the city on the 18th, and members can follow it stop by stop. <a href="account.html">See your box</a></p><p class="visually-hidden" data-story-route>The box leaves Savannah on day 1 and reaches Columbus, Ohio, on day 5.</p></div>
       </div>
     </div>
   </section>
@@ -125,7 +125,7 @@
       </div>
       <div class="wrap stack" style="padding-block:96px;max-width:620px">
         <h2 id="city-title">December: Savannah, Georgia</h2>
-        <p class="lede">Twenty-two shaded squares, a working riverfront and a food culture built on Lowcountry kitchens. This box brings together six makers from three neighborhoods: a hot sauce bottler, a candle studio, a coffee roaster and more.</p>
+        <p class="lede">Twenty-two shaded squares, a working riverfront and a food culture built on Lowcountry kitchens. This box brings together six makers from four neighborhoods: a hot sauce bottler, a candle studio, a coffee roaster and more.</p>
         <p class="facts">Six makers, nine full-size items, over <span class="num">$90</span> in retail value.</p>
         <div class="btn-row">
           <a class="btn btn--dark" href="plans.html">Get this box</a>
@@ -215,8 +215,8 @@
       <div class="accordion">
         <details open><summary>When will my box arrive?</summary><p>Boxes ship on the 18th and usually arrive within three to five days. Order by the 15th to get that month's city.</p></details>
         <details><summary>Can I skip a month or cancel?</summary><p>Yes, from your account, any time before the 15th. There are no fees.</p></details>
-        <details><summary>How do you choose the makers?</summary><p>They must be independently owned, based in the featured city, and make what they sell.</p></details>
-        <details><summary>Can I send Marlowby as a gift?</summary><p>Choose "It's a gift" during sign-up and we'll include a printed note.</p></details>
+        <details><summary>How do you choose the makers?</summary><p>They must be independently owned, be based in the featured city and make what they sell.</p></details>
+        <details><summary>Can I send Marlowby as a gift?</summary><p>Choose “It's a gift” during sign-up and we'll include a printed note.</p></details>
       </div>
     </div>
   </section>
@@ -251,9 +251,9 @@
     <span><a href="about.html#fictional">About this project</a></span>
   </div>
 </footer>
-<script src="js/data.js"></script>
-<script src="js/site.js"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/site.js?v=2"></script>
 <!-- /chrome:footer -->
-<script src="js/box3d.js?v=10"></script>
+<script src="js/box3d.js?v=11"></script>
 </body>
 </html>

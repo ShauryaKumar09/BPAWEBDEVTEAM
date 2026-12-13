@@ -48,7 +48,7 @@ function build(host, mode) {
 
   const summary =
     mode === "once"
-      ? `A box leaves ${stops[0].name} on day 1 and reaches ${last.name}, ${last.state} on day ${stops.length}.`
+      ? `A box leaves ${stops[0].name} on day 1 and reaches ${last.name}, ${last.state}, on day ${stops.length}.`
       : `Your box is in ${stops[day - 1].name}, ${stops[day - 1].state}: day ${day} of ${stops.length}. It arrives ${ship.arrives}.`;
   const uid = `route-${Math.random().toString(36).slice(2, 7)}`;
 

@@ -71,7 +71,7 @@ export function initStory(host) {
   const vb = mapEl.querySelector("svg").viewBox.baseVal;
   mapEl.style.setProperty("--map-r", (vb.width / vb.height).toFixed(3));
   const route = host.querySelector("[data-story-route]");
-  if (route) route.textContent = `The box leaves ${stops[0].name} on day 1 and reaches ${last.name}, ${last.state} on day ${stops.length}, by way of ${stops.slice(1, -1).map((s) => s.name).join(", ")}.`;
+  if (route) route.textContent = `The box leaves ${stops[0].name} on day 1 and reaches ${last.name}, ${last.state}, on day ${stops.length}, by way of ${stops.slice(1, -1).map((s) => s.name).join(", ")}.`;
   const truck = mapEl.querySelector(".truck"), done = mapEl.querySelector(".road-done");
 
   const caps0 = [...host.querySelectorAll(".story__cap")];

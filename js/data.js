@@ -13,7 +13,7 @@ window.MARLOWBY = {
     received: ["new-orleans", "duluth", "tucson"],
     nextMonth: "January 2027",
     shipment: {
-      day: 3, arrives: "Thursday, December 18",
+      day: 3, arrives: "Tuesday, December 22",
       stops: [
         { day: 1, name: "Savannah", state: "GA", note: "Packed at Bay Street Roasters' warehouse", geo: [-81.10, 32.08] },
         { day: 2, name: "Atlanta", state: "GA", note: "Sorted at the regional hub", geo: [-84.39, 33.75] },
@@ -72,7 +72,7 @@ window.MARLOWBY = {
       photo: "maker", photoAlt: "A maker at her workbench in a sunlit studio, packing kraft paper bags",
       line: "Letterpress postcards of the city's squares.",
       story: "June Whitaker prints on a 1920s press she restored herself. Every Marlowby box gets her postcard of Chippewa Square." },
-    { id: "river-street-sweets", name: "Riverside Pralines", city: "savannah", neighborhood: "Historic District", category: "Pantry",
+    { id: "riverside-pralines", name: "Riverside Pralines", city: "savannah", neighborhood: "Historic District", category: "Pantry",
       photo: "store", photoAlt: "A shop window sign that thanks customers for supporting local business",
       line: "Pecan pralines cooked in copper kettles.",
       story: "A third-generation candy shop that still cooks every batch in copper. The window sign went up in 2020 and never came down." },
@@ -93,7 +93,7 @@ window.MARLOWBY = {
     { id: "lakewalk-provisions", name: "Lakewalk Provisions", city: "duluth", neighborhood: "Lincoln Park", category: "Pantry",
       photo: "coffee", photoAlt: "Kraft paper coffee bags with white labels",
       line: "Wild rice soup mix from Ojibwe-harvested rice.",
-      story: "Lakewalk buys hand-harvested wild rice from the Fond du Lac Band and packs it in Duluth." },
+      story: "Lakewalk buys hand-harvested wild rice from Ojibwe harvesters and packs it in Duluth." },
 
     { id: "chicory-house", name: "Chicory House", city: "new-orleans", neighborhood: "Bywater", category: "Pantry",
       photo: "coffee", photoAlt: "Kraft paper coffee bags with white labels",
@@ -112,7 +112,7 @@ window.MARLOWBY = {
     { id: "riverfront-blend", name: "Riverfront Blend, 8 oz", model: "bag", maker: "bay-street", city: "savannah" },
     { id: "supper-guide", name: "A Lowcountry Supper Guide", maker: "lowcountry-table", city: "savannah" },
     { id: "square-postcards", name: "Letterpress Square Postcards", model: "cards", maker: "forsyth-paper", city: "savannah" },
-    { id: "pecan-pralines", name: "Copper Kettle Pecan Pralines", model: "tin", maker: "river-street-sweets", city: "savannah" },
+    { id: "pecan-pralines", name: "Copper Kettle Pecan Pralines", model: "tin", maker: "riverside-pralines", city: "savannah" },
     { id: "datil-jelly", name: "Datil Pepper Jelly", model: "jar", maker: "tybee-tide", city: "savannah" },
     { id: "magnolia-melts", name: "Magnolia Wax Melts", model: "tin", maker: "moss-marsh", city: "savannah" },
     { id: "riverfront-decaf", name: "Riverfront Decaf, 4 oz", model: "bag", maker: "bay-street", city: "savannah" },
@@ -125,7 +125,7 @@ window.MARLOWBY = {
     { id: "brass-single", name: "Tremé Brass 7-inch Single", model: "cards", maker: "second-line-records", city: "new-orleans" }
   ],
 
-  /* Photo credits. All are stand-ins for team photography (see Works Cited). Accessed December 1, 2026. */
+  /* Photo credits. All are used under the Unsplash License. Accessed December 1, 2026. */
   photos: [
     { file: "hero", by: "Raymond Petrik", title: "Brown gift boxes tied with red and white twine", url: "https://unsplash.com/photos/kZdXeTKZFaY" },
     { file: "savannah", by: "Jonah Townsley", title: "Ornate fountain in a green park with moss-draped oak trees", url: "https://unsplash.com/photos/lNxU7S2jM4A" },

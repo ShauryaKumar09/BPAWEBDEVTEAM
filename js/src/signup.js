@@ -31,7 +31,7 @@ export function initSignup() {
 
   const rules = {
     plan: () => (picked("plan") ? "" : "Choose a plan to continue."),
-    name: () => (val("name") ? "" : "Enter the recipient's full name."),
+    name: () => (val("name") ? "" : "Enter a full name."),
     street: () => (val("street") ? "" : "Enter a street address."),
     town: () => (val("town") ? "" : "Enter a city or town."),
     state: () => (/^[A-Za-z]{2}$/.test(val("state")) ? "" : "Enter a two-letter state code, like GA."),
