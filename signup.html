@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign up · Marlowby</title>
-  <meta name="description" content="Start a Marlowby subscription: choose a plan, add delivery details, and review. A demo; nothing is charged or saved.">
+  <meta name="description" content="Start a Marlowby subscription: choose a plan, add delivery details, and review.">
   <meta name="theme-color" content="#1E2A23">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/main.css?v=10">
@@ -31,7 +31,7 @@
       <button class="icon-btn search-open" type="button" aria-label="Search the site" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       </button>
-      <a class="icon-btn" href="account.html" data-nav="account" aria-label="Your account (demo)">
+      <a class="icon-btn" href="account.html" data-nav="account" aria-label="Your account">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
       </a>
       <a class="btn btn--dark btn--sm" href="plans.html">Subscribe</a>
@@ -121,13 +121,13 @@
             <fieldset class="step">
               <legend>Review your order</legend>
               <dl class="review-list" id="review"></dl>
-              <p class="notice">This is a demo for a BPA project. No payment is taken and nothing you enter is saved or sent.</p>
+              <p class="notice">No payment is taken today.</p>
             </fieldset>
 
             <div class="step-nav">
               <button class="btn btn--line" type="button" id="step-back">Back</button>
               <button class="btn btn--dark" type="button" id="step-next" style="margin-left:auto">Continue</button>
-              <button class="btn btn--dark" type="submit" id="step-submit" style="margin-left:auto">Place demo order</button>
+              <button class="btn btn--dark" type="submit" id="step-submit" style="margin-left:auto">Place order</button>
             </div>
           </form>
         </div>
@@ -147,7 +147,6 @@
       <div class="confirm" id="signup-done" hidden>
         <h2 tabindex="-1">You're in. Your first box is on its way.</h2>
         <p class="lede">Plan: <strong id="done-plan"></strong>. Your first city is <strong id="done-city"></strong>.</p>
-        <p class="notice">Demo only: nothing was charged and nothing you entered was saved.</p>
         <div class="btn-row"><a class="btn btn--dark" href="cities/savannah.html">See what's in the box</a><a class="btn btn--line" href="index.html">Back to home</a></div>
       </div>
     </div>
@@ -179,12 +178,11 @@
     </nav>
   </div>
   <div class="wrap site-footer__base">
-    <span>© 2027 Marlowby, a BPA Website Design project. Businesses, people and prices are fictional.</span>
-    <span><a href="about.html#fictional">About this project</a></span>
+    <span>© 2027 Marlowby</span>
   </div>
 </footer>
 <script src="js/data.js?v=2"></script>
-<script src="js/site.js?v=2"></script>
+<script src="js/site.js?v=3"></script>
 <!-- /chrome:footer -->
 </body>
 </html>

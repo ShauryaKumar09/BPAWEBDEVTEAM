@@ -77,6 +77,6 @@ export function initDashboard() {
     state = START(); save(state); showSkip();
     items.forEach((p) => light(p.id, 0));
     $$("input[type=radio]", rate).forEach((r) => (r.checked = false));
-    say("Demo reset to its starting state.");
+    say("Skips and ratings cleared.");
   });
 }
