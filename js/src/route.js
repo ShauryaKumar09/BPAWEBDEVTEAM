@@ -2,8 +2,10 @@ import { esc } from "./util.js";
 import { MAP_W, US_PATH, project } from "./us-map.js";
 
 // Route map on the account page: the stops between this month's city and the member's town.
-// The box waits at stop number `start`. "Play the trip" drives the truck to the door and steps through the timeline,
-// which carries the same information as the map in text. A stop without a geo (Alaska, Hawaii) is in the timeline only.
+// The box waits at stop number `start`. "Play the trip" moves it to the door and steps through the timeline,
+// which carries the same information as the map in text. This file draws a plain map; where 3D works,
+// js/src/three/route-globe.js swaps in the satellite globe through `host.route`.
+// Positions are counted in stops: 1.5 is halfway between the second and third stop.
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -15,7 +17,7 @@ const TRUCK =
   `<circle cx="9" cy="24" r="4" fill="#1E2A23"/><circle cx="34" cy="24" r="4" fill="#1E2A23"/></g>`;
 
 export function drawRoute(host, stops, { summary, start }) {
-  const onMap = stops.filter((s) => s.geo);
+  const onMap = stops.filter((s) => !s.offMap);
   const pts = onMap.map((s) => project(s.geo));
   const first = pts[0], end = pts[pts.length - 1];
 
@@ -54,32 +56,38 @@ export function drawRoute(host, stops, { summary, start }) {
   const rows = [...host.querySelectorAll(".route__timeline li")];
   const len = path.getTotalLength();
 
-  const place = (f) => {
-    const p = path.getPointAtLength(len * f);
-    truck.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
-    done.style.strokeDasharray = `${f} 1`;
-    const now = f >= 1 ? rows.length - 1 : at.filter((a) => a <= f + 1e-6).length - 1;
+  const route = (host.route = { stops, at: start, view: null });
+
+  // Marks the timeline, and moves the truck on the drawn map.
+  const place = (pos) => {
+    const now = Math.min(rows.length - 1, Math.floor(pos + 1e-6));
     rows.forEach((li, i) => {
       li.className = i < now ? "is-done" : i === now ? "is-now" : "is-next";
       if (i === now) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
     });
+    const i = Math.min(Math.floor(pos), at.length - 2), f = at[i] + (at[i + 1] - at[i]) * Math.min(1, pos - i);
+    const p = path.getPointAtLength(len * f);
+    truck.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+    done.style.strokeDasharray = `${f} 1`;
   };
 
-  const arrived = host.querySelector(".route__arrived");
+  const arrived = host.querySelector(".route__arrived"), lastStop = stops.length - 1;
+  const finish = () => { place(lastStop); arrived.textContent = "Delivered"; };
   let frame = 0;
   host.querySelector("button").addEventListener("click", (e) => {
     cancelAnimationFrame(frame);
     e.currentTarget.textContent = "Play it again";
-    if (reduced()) { place(1); arrived.textContent = "Delivered"; return; }
+    const view = route.view;
+    if (reduced()) { finish(); if (view) view.still(lastStop); return; }
     arrived.textContent = "";
-    const t0 = performance.now(), ms = 5000;
+    if (view) view.begin();
+    const t0 = performance.now(), ms = view ? view.duration : 5000;
     const step = (now) => {
       const t = Math.min(1, Math.max(0, (now - t0) / ms));
-      place(t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-      if (t < 1) frame = requestAnimationFrame(step);
-      else arrived.textContent = "Delivered";
+      place(view ? view.play(t, now - t0) : lastStop * (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2));
+      if (t < 1) frame = requestAnimationFrame(step); else finish();
     };
     frame = requestAnimationFrame(step);
   });
-  place(at[Math.min(start, at.length - 1)]);
+  place(start);
 }

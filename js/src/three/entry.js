@@ -3,14 +3,16 @@
 import { hasWebGL } from "./stage.js";
 import { initStory } from "./story.js";
 import { initViewer } from "./viewer.js";
+import { initRouteGlobe } from "./route-globe.js";
 
 function start() {
-  const hosts = [...document.querySelectorAll("[data-story], [data-box3d]")];
+  const hosts = [...document.querySelectorAll("[data-story], [data-box3d], [data-route]")];
   if (!hosts.length) return;
   if (!hasWebGL()) { hosts.forEach((h) => h.classList.add("no-webgl")); return; }
   hosts.forEach((h) => {
     try {
       if (h.hasAttribute("data-story")) initStory(h);
+      else if (h.hasAttribute("data-route")) initRouteGlobe(h);
       else initViewer(h);
     } catch (e) {
       h.classList.add("no-webgl");

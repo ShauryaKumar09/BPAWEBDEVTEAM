@@ -1,6 +1,7 @@
 import { project } from "./us-map.js";
 
-// A central point for each state, as [lon, lat]. Alaska and Hawaii are off the map, so their boxes fly from a gateway city.
+// A central point for each state, as [lon, lat]. Boxes for Alaska and Hawaii fly from a gateway city,
+// and those towns are off the edge of the drawn map (the globe shows them).
 const STATES = {
   AL: [-86.8, 32.8], AR: [-92.4, 34.8], AZ: [-111.7, 34.0], CA: [-119.8, 36.8], CO: [-105.0, 39.4], CT: [-72.7, 41.6],
   DC: [-77.04, 38.9], DE: [-75.5, 39.0], FL: [-81.6, 28.3], GA: [-83.8, 32.9], IA: [-93.6, 41.9], ID: [-115.0, 43.8],
@@ -13,8 +14,8 @@ const STATES = {
   WY: [-107.3, 43.0],
 };
 const GATEWAYS = {
-  AK: { name: "Seattle", state: "WA", geo: [-122.33, 47.61] },
-  HI: { name: "Los Angeles", state: "CA", geo: [-118.24, 34.05] },
+  AK: { home: [-151.0, 63.0], name: "Seattle", state: "WA", geo: [-122.33, 47.61] },
+  HI: { home: [-157.5, 20.8], name: "Los Angeles", state: "CA", geo: [-118.24, 34.05] },
 };
 const HUBS = [
   ["Atlanta", "GA", -84.39, 33.75], ["Columbia", "SC", -81.03, 34.0], ["Charlotte", "NC", -80.84, 35.23], ["Richmond", "VA", -77.44, 37.54],
@@ -57,7 +58,7 @@ export function stopsTo(city, home) {
     { name: city.name, state: city.state, geo: city.geo, note: "Packed in the city" },
     ...hubs.map((h, i) => ({ ...h, note: i === 0 ? "Sorted at the regional hub" : "On the truck" })),
   ];
-  if (gateway) stops.push({ ...gateway, note: "Loaded onto a plane" }, { name: home.town, state: home.state, note: "Out for delivery" });
+  if (gateway) stops.push({ name: gateway.name, state: gateway.state, geo: gateway.geo, note: "Loaded onto a plane" }, { name: home.town, state: home.state, geo: gateway.home, offMap: true, note: "Out for delivery" });
   else stops.push({ ...end, note: "Out for delivery" });
   if (stops.length > DAYS) stops.splice(2, stops.length - DAYS);
   return stops.map((s, i) => ({ ...s, day: 1 + Math.round((i * (DAYS - 1)) / (stops.length - 1)) }));

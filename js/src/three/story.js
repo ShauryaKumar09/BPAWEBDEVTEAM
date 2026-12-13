@@ -1,5 +1,5 @@
 // Homepage box story: a pinned stage where scrolling opens the 3D box, raises this month's
-// items, packs them again, and hands off to a route map with a truck. Text lives in the HTML.
+// items, packs them again, and hands off to a satellite globe that follows the box. Text lives in the HTML.
 import { cityMonth } from "../calendar.js";
 import { Vector3 } from "three";
 import { gsap } from "gsap";
@@ -9,6 +9,7 @@ import { createStage } from "./stage.js";
 import { buildBox, H, LID_REST } from "./box.js";
 import { buildItems } from "./items.js";
 import { C } from "./textures.js";
+import { createGlobe } from "./globe.js";
 import { MAP_W, US_PATH, project } from "../us-map.js";
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
@@ -102,7 +103,7 @@ export function initStory(host) {
   // "Skip the intro" scrolls smoothly to the map scene without playing the box animation on the way:
   // the scroll link is paused, the stage fades to the map scene, then the page glides there.
   let trigger = null, skipping = false;
-  const MAP_AT = 6.5; // seconds into the timeline: box aside, map fully in, truck just leaving Savannah
+  const MAP_AT = 7.2; // seconds into the timeline: box gone, map in, box about to leave Savannah
   const skip = host.querySelector(".story__skip");
   if (skip) skip.addEventListener("click", (e) => {
     if (!trigger) return; // still layout: the plain anchor link is enough
@@ -172,9 +173,27 @@ export function initStory(host) {
   tl.to(rig.scale, { x: L.endScale, y: L.endScale, z: L.endScale, duration: 0.9 }, 5.6);
   if (!phone) gsap.set(mapEl, { yPercent: -50 });
   tl.fromTo(mapEl, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 5.8);
+  // The globe falls from space to the route, then follows the box. The drawn map underneath runs the same trip
+  // until the globe has loaded, and stays if it can't.
+  const view = { dive: 0, trip: 0 };
+  let globe = null;
+  const drawGlobe = () => { if (globe && tl.time() > 5.7) globe.draw(view.trip > 0 ? globe.trip(view.trip) : { dive: view.dive }); };
+  tl.to(view, { dive: 1, duration: 1.2, ease: "power2.inOut" }, 5.9);
+  tl.to(view, { trip: 1, duration: 2.8, ease: "none" }, 7.2);
   const mp = (end) => ({ path: done, align: done, alignOrigin: [0.5, 0.5], start: 0, end });
-  tl.fromTo(truck, { motionPath: mp(0) }, { motionPath: mp(1), duration: 1.4, ease: "power1.inOut", onUpdate() { done.style.strokeDasharray = `${this.progress()} 1`; } }, 6.1);
+  tl.fromTo(truck, { motionPath: mp(0) }, { motionPath: mp(1), duration: 2.4, ease: "power1.inOut", onUpdate() { done.style.strokeDasharray = `${this.progress()} 1`; } }, 7.4);
   tl.to({}, { duration: 0.4 });
+  tl.eventCallback("onUpdate", drawGlobe);
+  const loadGlobe = () => {
+    createGlobe(mapEl, stops).then((g) => {
+      globe = g;
+      mapEl.classList.add("globe");
+      mapEl.style.setProperty("--map-r", "1.1");
+      if (reduced) g.draw({ dive: 1, at: stops.length - 1 }); else drawGlobe();
+    }).catch((e) => console.warn("Marlowby globe could not start:", e));
+  };
+  // After the page itself has loaded, so the globe never slows the first screen.
+  if (document.readyState === "complete") loadGlobe(); else window.addEventListener("load", loadGlobe);
 
   // Labels follow their items on screen, kept inside the stage.
   const v = new Vector3();
