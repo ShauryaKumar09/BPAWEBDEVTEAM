@@ -6,22 +6,18 @@
 window.MARLOWBY = {
   currentCity: "savannah",
 
-  // Demo member for account.html. Fictional. Change the name or home city here.
-  member: {
-    name: "Pat Rivera", plan: "weekender", since: "August 2026",
-    home: { name: "Columbus", state: "OH", geo: [-83.00, 39.96] },
-    received: ["new-orleans", "duluth", "tucson"],
-    nextMonth: "January 2027",
-    shipment: {
-      day: 3, arrives: "Tuesday, December 22",
-      stops: [
-        { day: 1, name: "Savannah", state: "GA", note: "Packed at Bay Street Roasters' warehouse", geo: [-81.10, 32.08] },
-        { day: 2, name: "Atlanta", state: "GA", note: "Sorted at the regional hub", geo: [-84.39, 33.75] },
-        { day: 3, name: "Nashville", state: "TN", note: "On the truck north", geo: [-86.78, 36.16] },
-        { day: 4, name: "Louisville", state: "KY", note: "Out of the last hub", geo: [-85.76, 38.25] },
-        { day: 5, name: "Columbus", state: "OH", note: "Out for delivery", geo: [-83.00, 39.96] }
-      ]
-    }
+  // This month's shipping dates, shown on the confirmation and account pages.
+  shipping: { month: "December 2026", nextMonth: "January 2027", ships: "December 18", arrives: "Tuesday, December 22" },
+
+  // The example trip in the homepage story. Account pages work out their own route (js/src/places.js).
+  exampleRoute: {
+    stops: [
+      { day: 1, name: "Savannah", state: "GA", note: "Packed at Bay Street Roasters' warehouse", geo: [-81.10, 32.08] },
+      { day: 2, name: "Atlanta", state: "GA", note: "Sorted at the regional hub", geo: [-84.39, 33.75] },
+      { day: 3, name: "Nashville", state: "TN", note: "On the truck north", geo: [-86.78, 36.16] },
+      { day: 4, name: "Louisville", state: "KY", note: "Out of the last hub", geo: [-85.76, 38.25] },
+      { day: 5, name: "Columbus", state: "OH", note: "Out for delivery", geo: [-83.00, 39.96] }
+    ]
   },
 
   cities: [

@@ -4,7 +4,6 @@ import { initSearch } from "./search.js";
 import { initPlans } from "./plans.js";
 import { initSignup } from "./signup.js";
 import { initDirectory, initProfile, initCityLists } from "./makers.js";
-import { initRoutes } from "./route.js";
 import { initDashboard } from "./dashboard.js";
 
 const start = () => {
@@ -15,7 +14,6 @@ const start = () => {
   initDirectory();
   initProfile();
   initCityLists();
-  initRoutes();
   initDashboard();
 };
 

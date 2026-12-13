@@ -1,7 +1,9 @@
 import { $, $$, data, esc, cityById } from "./util.js";
 import { PLANS } from "./plans.js";
+import { loadAccount, saveAccount, accountLink } from "./account-store.js";
+import { isState } from "./places.js";
 
-// Four-step demo sign-up: plan, delivery, gift or self, review. Validates each step; sends nothing.
+// Four-step sign-up: plan, delivery, gift or self, review. Validates each step, then saves the account in this browser.
 export function initSignup() {
   const form = $("#signup-form");
   if (!form) return;
@@ -34,7 +36,7 @@ export function initSignup() {
     name: () => (val("name") ? "" : "Enter a full name."),
     street: () => (val("street") ? "" : "Enter a street address."),
     town: () => (val("town") ? "" : "Enter a city or town."),
-    state: () => (/^[A-Za-z]{2}$/.test(val("state")) ? "" : "Enter a two-letter state code, like GA."),
+    state: () => (isState(val("state").toUpperCase()) ? "" : "Enter a two-letter state code, like GA."),
     zip: () => (/^\d{5}$/.test(val("zip")) ? "" : val("zip") ? "ZIP codes are 5 digits." : "Enter a ZIP code."),
     email: () => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email")) ? "" : "Enter an email address like name@example.com."),
     giftname: () => (picked("who") !== "gift" || val("giftname") ? "" : "Enter who the gift is from."),
@@ -92,6 +94,16 @@ export function initSignup() {
     e.preventDefault();
     for (let i = 0; i < steps.length - 1; i++) if (!validStep(i)) return show(i);
     const done = $("#signup-done");
+    const gift = picked("who") === "gift";
+    const order = { plan: picked("plan"), billing: picked("billing"), town: val("town"), state: val("state").toUpperCase() };
+    const account = loadAccount();
+    if (gift) account.gifts = [...account.gifts, { ...order, to: val("name") }];
+    else Object.assign(account, { member: { ...order, name: val("name") }, skipped: false, ratings: {} });
+    saveAccount(account);
+    $("#done-title").textContent = gift ? "Your gift is ordered." : "You're in.";
+    $("#done-who").textContent = gift ? `${val("name")}'s first box` : "Your first box";
+    $("#done-ships").textContent = data().shipping.ships;
+    $("#done-account").href = accountLink(account);
     $("#done-plan").textContent = `${$("#sum-plan").textContent} (${$("#sum-billing").textContent.toLowerCase()})`;
     $("#done-city").textContent = `${cityById(data().currentCity).name}, ${cityById(data().currentCity).state}`;
     form.closest(".signup").hidden = true;

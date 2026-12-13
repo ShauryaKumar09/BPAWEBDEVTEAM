@@ -64,7 +64,7 @@ export function initStory(host) {
     tags.append(it.tag);
   });
 
-  const ship = data.member.shipment, stops = ship.stops, last = stops[stops.length - 1];
+  const stops = data.exampleRoute.stops, last = stops[stops.length - 1];
   const mapEl = host.querySelector(".story__map");
   mapEl.innerHTML = mapSVG(stops);
   // The map card is sized by width and height in CSS; it needs the map's aspect ratio for that.

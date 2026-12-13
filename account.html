@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#1E2A23">
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/main.css?v=10">
+  <link rel="stylesheet" href="css/main.css?v=11">
 </head>
 <body data-nav="account">
 <!-- chrome:header -->
@@ -73,8 +73,8 @@
     <div class="wrap">
       <div class="dash-top">
         <div>
-          <h1 class="rise">Welcome back, <span id="dash-name">Pat</span></h1>
-          <p class="dash-plan" id="dash-plan">Weekender plan</p>
+          <h1 class="rise" id="dash-title" tabindex="-1">Your account</h1>
+          <p class="dash-plan" id="dash-plan">You don't have a subscription yet.</p>
         </div>
         <a class="btn btn--line" href="signup.html?who=gift">Gift a box</a>
       </div>
@@ -85,36 +85,51 @@
           <div id="dash-box" data-box3d></div>
         </section>
 
-        <section class="panel" aria-labelledby="ship-title">
-          <h2 id="ship-title">Where your box is</h2>
-          <div data-route="dashboard"></div>
+        <section class="panel dash-start" data-for="guest" aria-labelledby="start-title">
+          <h2 id="start-title">Start with Savannah</h2>
+          <p>Pick a plan and this box is your first. Once you've signed up, you can follow it to your door, rate what's inside and skip any month from this page.</p>
+          <div class="btn-row"><a class="btn btn--dark" href="plans.html">Choose a plan</a><a class="btn btn--line" href="cities/savannah.html">See what's in the box</a></div>
         </section>
 
-        <section class="panel panel--wide" aria-labelledby="next-title">
+        <section class="panel" data-for="member" aria-labelledby="ship-title" hidden>
+          <h2 id="ship-title">Where your box is</h2>
+          <div id="dash-route"></div>
+        </section>
+
+        <section class="panel panel--wide" data-for="member" aria-labelledby="next-title" hidden>
           <div class="panel__row">
             <div>
               <h2 id="next-title" style="margin-bottom:8px">Next month</h2>
-              <p id="dash-skip-status">January 2027: active.</p>
+              <p id="dash-skip-status"></p>
             </div>
-            <button class="btn btn--line dash-skip" id="dash-skip" type="button" aria-pressed="false">Skip January 2027</button>
+            <button class="btn btn--line dash-skip" id="dash-skip" type="button" aria-pressed="false">Skip next month</button>
           </div>
         </section>
 
-        <section class="panel panel--wide" aria-labelledby="rate-title">
+        <section class="panel panel--wide" data-for="member" aria-labelledby="rate-title" hidden>
           <h2 id="rate-title">Rate what's in your box</h2>
-          <ul class="dash-ratings" id="dash-ratings"><li>Ratings load here.</li></ul>
+          <p class="panel__intro">When your box arrives, give each item one to five stars.</p>
+          <ul class="dash-ratings" id="dash-ratings"></ul>
         </section>
 
-        <section class="panel panel--wide" aria-labelledby="pass-title">
+        <section class="panel panel--wide" data-for="member" aria-labelledby="pass-title" hidden>
           <h2 id="pass-title">Your passport</h2>
-          <p style="margin-bottom:20px;color:#3B443E">A stamp for every city you've received. Select one to revisit it.</p>
+          <p class="panel__intro" id="dash-passport-intro"></p>
           <ul class="passport" id="dash-passport"></ul>
+        </section>
+
+        <section class="panel panel--wide" id="dash-gifts" aria-labelledby="gifts-title" hidden>
+          <h2 id="gifts-title">Gifts you've sent</h2>
+          <ul class="dash-gifts" id="dash-gift-list"></ul>
         </section>
       </div>
 
-      <div class="dash-reset">
-        <button class="btn btn--line btn--sm" id="dash-reset" type="button">Reset</button>
-        <span>Clears your skips and ratings in this browser.</span>
+      <div class="dash-cancel" data-for="member" hidden>
+        <button class="btn btn--line btn--sm" id="dash-cancel" type="button">Cancel subscription</button>
+        <div id="dash-cancel-confirm" role="group" aria-labelledby="cancel-ask" hidden>
+          <p id="cancel-ask">Cancel your subscription? This clears your account and ratings.</p>
+          <div class="btn-row"><button class="btn btn--dark btn--sm" id="dash-cancel-yes" type="button">Yes, cancel</button><button class="btn btn--line btn--sm" id="dash-cancel-no" type="button">Keep it</button></div>
+        </div>
       </div>
       <p class="visually-hidden" id="dash-live" role="status" aria-live="polite"></p>
     </div>
@@ -149,9 +164,9 @@
     <span>© 2027 Marlowby</span>
   </div>
 </footer>
-<script src="js/data.js?v=2"></script>
-<script src="js/site.js?v=3"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/site.js?v=4"></script>
 <!-- /chrome:footer -->
-<script src="js/box3d.js?v=11"></script>
+<script src="js/box3d.js?v=12"></script>
 </body>
 </html>

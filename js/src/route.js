@@ -1,13 +1,11 @@
-import { $$, data, esc } from "./util.js";
-import { MAP_W, MAP_H, US_PATH, project } from "./us-map.js";
+import { esc } from "./util.js";
+import { MAP_W, US_PATH, project } from "./us-map.js";
 
-// Route map: a box travels by truck from this month's city to the member's home.
-//   <div data-route="once">       homepage; the truck drives the whole route once when scrolled into view.
-//   <div data-route="dashboard">  account page; the truck drives to today's stop and waits there.
-// Both modes print a text summary and a stop-by-stop timeline, which carry the same information as the map.
+// Route map on the account page: the stops between this month's city and the member's town.
+// The box waits at its first stop. "Play the trip" drives the truck to the door and steps through the timeline,
+// which carries the same information as the map in text. A stop without a geo (Alaska, Hawaii) is in the timeline only.
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const NS = "http://www.w3.org/2000/svg";
 
 const TRUCK =
   `<g class="route__truck-art" transform="translate(-22 -26)">` +
@@ -16,91 +14,69 @@ const TRUCK =
   `<text x="14" y="17" text-anchor="middle" font-size="7" font-weight="700" fill="#1E2A23">M</text>` +
   `<circle cx="9" cy="24" r="4" fill="#1E2A23"/><circle cx="34" cy="24" r="4" fill="#1E2A23"/></g>`;
 
-export function initRoutes() {
-  $$("[data-route]").forEach((host) => build(host, host.dataset.route));
-}
+export function drawRoute(host, stops, summary) {
+  const onMap = stops.filter((s) => s.geo);
+  const pts = onMap.map((s) => project(s.geo));
+  const first = pts[0], end = pts[pts.length - 1];
 
-function build(host, mode) {
-  const ship = data().member.shipment;
-  const stops = ship.stops;
-  const last = stops[stops.length - 1];
-  const day = mode === "once" ? stops.length : ship.day;
-  const pts = stops.map((s) => project(s.geo));
-
-  // Cumulative distance to each stop, so a stop's place on the path is a fraction of the total.
+  // Each stop's place on the path, as a fraction of its length.
   const cum = [0];
   for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-  const total = cum[cum.length - 1];
-  const target = cum[day - 1] / total;
+  const at = cum.map((c) => c / cum[cum.length - 1]);
 
-  // The account map zooms to the route; the homepage map shows the whole country.
-  let vb = [0, 0, MAP_W, MAP_H];
-  if (mode !== "once") {
-    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), pad = 150;
-    const x0 = Math.min(...xs) - pad * 1.6, x1 = Math.max(...xs) + pad * 1.6, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
-    vb = [x0, y0, x1 - x0, y1 - y0];
-  }
+  // Zoom to the route.
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), padX = 170, padY = 100;
+  const x0 = Math.min(...xs) - padX, y0 = Math.min(...ys) - padY;
+  const vb = [x0, y0, Math.max(...xs) + padX - x0, Math.max(...ys) + padY - y0];
   const k = vb[2] / MAP_W + 0.25; // scales markers, labels and the truck with the zoom
   const d = "M" + pts.map((p) => p.map((n) => n.toFixed(1)).join(" ")).join("L");
-  const label = (p, text, anchor, dy) =>
-    `<text x="${p[0].toFixed(1)}" y="${(p[1] + dy).toFixed(1)}" text-anchor="${anchor}" class="route__label" style="font-size:${(20 * k).toFixed(1)}px;stroke-width:${(5 * k).toFixed(1)}px">${esc(text)}</text>`;
-  const dots = pts.map((p, i) => `<circle class="route__stop${i === 0 || i === pts.length - 1 ? " route__stop--end" : ""}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${((i === 0 || i === pts.length - 1 ? 7 : 4.5) * k).toFixed(1)}"/>`).join("");
-
-  const summary =
-    mode === "once"
-      ? `A box leaves ${stops[0].name} on day 1 and reaches ${last.name}, ${last.state}, on day ${stops.length}.`
-      : `Your box is in ${stops[day - 1].name}, ${stops[day - 1].state}: day ${day} of ${stops.length}. It arrives ${ship.arrives}.`;
-  const uid = `route-${Math.random().toString(36).slice(2, 7)}`;
+  const label = (p, text, below) =>
+    `<text x="${p[0].toFixed(1)}" y="${(p[1] + (below ? 36 : -34) * k).toFixed(1)}" text-anchor="middle" class="route__label" style="font-size:${(20 * k).toFixed(1)}px;stroke-width:${(5 * k).toFixed(1)}px">${esc(text)}</text>`;
+  const isEnd = (i) => i === 0 || i === pts.length - 1;
+  const dots = pts.map((p, i) => `<circle class="route__stop${isEnd(i) ? " route__stop--end" : ""}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${((isEnd(i) ? 7 : 4.5) * k).toFixed(1)}"/>`).join("");
+  const homeIsSouth = end[1] > first[1];
 
   host.classList.add("route");
   host.innerHTML =
-    `<p class="route__summary" id="${uid}">${esc(summary)}</p>` +
+    `<p class="route__summary">${esc(summary)}</p>` +
     `<div class="route__map"><svg viewBox="${vb.map((n) => n.toFixed(1)).join(" ")}" aria-hidden="true" focusable="false">` +
-    `<path class="route__land" d="${US_PATH}"/>` +
-    `<path class="route__path" d="${d}"/>` +
-    `<path class="route__done" d="${d}" pathLength="1"/>` +
+    `<path class="route__land" d="${US_PATH}"/><path class="route__path" d="${d}"/><path class="route__done" d="${d}" pathLength="1"/>` +
     dots +
-    label(pts[0], stops[0].name, "start", 28 * k) +
-    label(pts[pts.length - 1], last.name, "start", -14 * k) +
+    label(first, onMap[0].name, !homeIsSouth) +
+    label(end, onMap[onMap.length - 1].name, homeIsSouth) +
     `<g class="route__truck"><g transform="scale(${k.toFixed(2)})">${TRUCK}</g></g></svg></div>` +
-    `<ol class="route__timeline" aria-label="Shipping timeline">` +
-    stops
-      .map((s, i) => {
-        const state = i + 1 < day ? "done" : i + 1 === day ? "now" : "next";
-        const cur = i + 1 === day && mode !== "once" ? ' aria-current="step"' : "";
-        return `<li class="is-${mode === "once" ? "done" : state}"${cur}><span class="route__day">Day ${s.day}</span> <strong>${esc(s.name)}, ${esc(s.state)}</strong> <span class="route__note">${esc(s.note)}</span></li>`;
-      })
-      .join("") +
+    `<div><button class="btn btn--line btn--sm" type="button">Play the trip</button></div>` +
+    `<ol class="route__timeline" aria-label="Delivery timeline">` +
+    stops.map((s) => `<li><span class="route__day">Day ${s.day}</span> <strong>${esc(s.name)}, ${esc(s.state)}</strong> <span class="route__note">${esc(s.note)}</span></li>`).join("") +
     `</ol>`;
 
-  const path = host.querySelector(".route__path");
-  const done = host.querySelector(".route__done");
-  const truck = host.querySelector(".route__truck");
+  const path = host.querySelector(".route__path"), done = host.querySelector(".route__done"), truck = host.querySelector(".route__truck");
+  const rows = [...host.querySelectorAll(".route__timeline li")];
   const len = path.getTotalLength();
 
   const place = (f) => {
     const p = path.getPointAtLength(len * f);
     truck.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
     done.style.strokeDasharray = `${f} 1`;
+    const now = f >= 1 ? rows.length - 1 : at.filter((a) => a <= f + 1e-6).length - 1;
+    rows.forEach((li, i) => {
+      li.className = i < now ? "is-done" : i === now ? "is-now" : "is-next";
+      if (i === now) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+    });
   };
 
-  const drive = () => {
-    if (reduced()) return place(target);
-    const ms = 900 + 2600 * target, t0 = performance.now();
+  let frame = 0;
+  host.querySelector("button").addEventListener("click", (e) => {
+    cancelAnimationFrame(frame);
+    e.currentTarget.textContent = "Play it again";
+    if (reduced()) return place(1);
+    const t0 = performance.now(), ms = 5000;
     const step = (now) => {
-      const t = Math.min(1, (now - t0) / ms);
-      const eased = 1 - Math.pow(1 - t, 3);
-      place(target * eased);
-      if (t < 1) requestAnimationFrame(step);
+      const t = Math.min(1, Math.max(0, (now - t0) / ms));
+      place(t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+      if (t < 1) frame = requestAnimationFrame(step);
     };
-    requestAnimationFrame(step);
-  };
-
-  place(reduced() ? target : 0);
-  if (mode === "once" && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); drive(); }
-    }, { threshold: 0.4 });
-    io.observe(host);
-  } else drive();
+    frame = requestAnimationFrame(step);
+  });
+  place(0);
 }

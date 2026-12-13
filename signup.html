@@ -7,7 +7,7 @@
   <meta name="description" content="Start a Marlowby subscription: choose a plan, add delivery details, and review.">
   <meta name="theme-color" content="#1E2A23">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/main.css?v=10">
+  <link rel="stylesheet" href="css/main.css?v=11">
 </head>
 <body data-nav="plans">
 <!-- chrome:header -->
@@ -145,9 +145,9 @@
       </div>
 
       <div class="confirm" id="signup-done" hidden>
-        <h2 tabindex="-1">You're in. Your first box is on its way.</h2>
-        <p class="lede">Plan: <strong id="done-plan"></strong>. Your first city is <strong id="done-city"></strong>.</p>
-        <div class="btn-row"><a class="btn btn--dark" href="cities/savannah.html">See what's in the box</a><a class="btn btn--line" href="index.html">Back to home</a></div>
+        <h2 tabindex="-1" id="done-title">You're in.</h2>
+        <p class="lede"><span id="done-who">Your first box</span> comes from <strong id="done-city"></strong> and ships <span id="done-ships"></span>. Plan: <strong id="done-plan"></strong>.</p>
+        <div class="btn-row"><a class="btn btn--dark" id="done-account" href="account.html">Go to your account</a><a class="btn btn--line" href="cities/savannah.html">See what's in the box</a></div>
       </div>
     </div>
   </section>
@@ -181,8 +181,8 @@
     <span>© 2027 Marlowby</span>
   </div>
 </footer>
-<script src="js/data.js?v=2"></script>
-<script src="js/site.js?v=3"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/site.js?v=4"></script>
 <!-- /chrome:footer -->
 </body>
 </html>

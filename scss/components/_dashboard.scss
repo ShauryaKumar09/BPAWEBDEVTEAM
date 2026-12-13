@@ -1,6 +1,6 @@
 @use "../abstracts" as *;
 
-// Demo member account page (account.html).
+// Account page (account.html).
 .dash-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: sp(6);
   h1 { @include display($fs-2xl); } }
 .dash-plan { color: $ink-2; margin-top: sp(2); }
@@ -38,4 +38,7 @@
   &__meta { font-size: $fs-xs; font-weight: 700; }
   &--open { border-color: $sand-line; color: $ink-3; background: transparent; }
 }
-.dash-reset { margin-top: sp(10); display: flex; flex-wrap: wrap; align-items: center; gap: sp(4); color: $ink-3; font-size: $fs-sm; }
+.panel__intro { margin-bottom: sp(5); color: $ink-2; }
+.dash-start { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: sp(5); h2 { margin-bottom: 0; } }
+.dash-gifts { display: grid; gap: sp(2); }
+.dash-cancel { margin-top: sp(10); p { margin-bottom: sp(4); } }
