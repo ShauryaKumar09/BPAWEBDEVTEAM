@@ -99,7 +99,7 @@ export function initSignup() {
     const order = { plan: picked("plan"), billing: picked("billing"), town: val("town"), state: val("state").toUpperCase() };
     const account = loadAccount();
     if (gift) account.gifts = [...account.gifts, { ...order, to: val("name"), firstBox: currentBox().key }];
-    else Object.assign(account, { member: { ...order, name: val("name"), firstBox: currentBox().key }, stamped: false, skipped: "", ratings: {} });
+    else Object.assign(account, { member: { ...order, name: val("name"), firstBox: currentBox().key }, skipped: "", ratings: {} });
     saveAccount(account);
     $("#done-title").textContent = gift ? "Your gift is ordered." : "You're in.";
     $("#done-who").textContent = gift ? `${val("name")}'s first box` : "Your first box";

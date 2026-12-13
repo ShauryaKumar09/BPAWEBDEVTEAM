@@ -14,7 +14,7 @@ const TRUCK =
   `<text x="14" y="17" text-anchor="middle" font-size="7" font-weight="700" fill="#1E2A23">M</text>` +
   `<circle cx="9" cy="24" r="4" fill="#1E2A23"/><circle cx="34" cy="24" r="4" fill="#1E2A23"/></g>`;
 
-export function drawRoute(host, stops, { summary, start, onArrive }) {
+export function drawRoute(host, stops, { summary, start }) {
   const onMap = stops.filter((s) => s.geo);
   const pts = onMap.map((s) => project(s.geo));
   const first = pts[0], end = pts[pts.length - 1];
@@ -70,14 +70,14 @@ export function drawRoute(host, stops, { summary, start, onArrive }) {
   host.querySelector("button").addEventListener("click", (e) => {
     cancelAnimationFrame(frame);
     e.currentTarget.textContent = "Play it again";
-    if (reduced()) { place(1); onArrive(arrived); return; }
+    if (reduced()) { place(1); arrived.textContent = "Delivered"; return; }
     arrived.textContent = "";
     const t0 = performance.now(), ms = 5000;
     const step = (now) => {
       const t = Math.min(1, Math.max(0, (now - t0) / ms));
       place(t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
       if (t < 1) frame = requestAnimationFrame(step);
-      else onArrive(arrived);
+      else arrived.textContent = "Delivered";
     };
     frame = requestAnimationFrame(step);
   });

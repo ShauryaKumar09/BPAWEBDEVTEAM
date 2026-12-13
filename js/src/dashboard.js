@@ -38,7 +38,6 @@ function showMember(account) {
   const live = $("#dash-live");
   const say = (msg) => { live.textContent = ""; setTimeout(() => (live.textContent = msg), 30); };
   let state = account;
-  const hasStamps = m.plan !== "postcard";
 
   show("member");
   $("#dash-title").textContent = `Welcome, ${m.name.split(/\s+/)[0]}`;
@@ -53,11 +52,6 @@ function showMember(account) {
     summary: day
       ? `Your box is in ${stops[here].name}, ${stops[here].state}. It arrives ${box.arrives}.`
       : `Your box is being packed in ${city.name}. It ships ${box.ships} and arrives ${box.arrives}.`,
-    onArrive: (note) => {
-      if (!hasStamps) { note.textContent = "Delivered."; return; }
-      note.innerHTML = `Delivered. <a href="#pass-title">See your ${esc(city.name)} stamp</a>`;
-      if (!state.stamped) { state = { ...state, stamped: true }; saveAccount(state); showStamp(true); }
-    },
   });
 
   // Skip next month.
@@ -101,33 +95,13 @@ function showMember(account) {
     say(`You rated ${p.name} ${n} out of 5.`);
   });
 
-  // Passport: the first stamp fills in when the box is delivered, or when "Play the trip" reaches the door.
-  // The Postcard plan doesn't include stamps (see plans.html).
-  if (today >= first.arrivesOn) state = { ...state, stamped: true };
-  $("#dash-passport-intro").textContent = hasStamps
-    ? "You get a stamp for every city you receive."
-    : "City stamps come with the Weekender and Local plans.";
-  function showStamp(isNew) {
-    const meta = state.stamped ? `${city.state} · Box ${city.boxNo}` : `Stamped on delivery, ${box.arrives.split(", ")[1]}`;
-    $("#dash-passport").innerHTML =
-      `<li><a class="stamp${state.stamped ? "" : " stamp--open"}" href="${root()}${city.url}"><span class="stamp__city">${esc(city.name)}</span><span class="stamp__meta">${esc(meta)}</span></a></li>`;
-    if (!isNew || !("IntersectionObserver" in window)) return;
-    // Press the stamp down once it's on screen.
-    const stamp = $("#dash-passport .stamp");
-    const seen = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { seen.disconnect(); stamp.classList.add("stamp--pressed"); }
-    }, { threshold: 0.8 });
-    seen.observe(stamp);
-  }
-  if (hasStamps) showStamp(false);
-
   // Cancel, with a second step so one stray click can't do it.
   const ask = $("#dash-cancel"), confirm = $("#dash-cancel-confirm");
   const asking = (on) => { ask.hidden = on; confirm.hidden = !on; };
   ask.addEventListener("click", () => { asking(true); $("#dash-cancel-no").focus(); });
   $("#dash-cancel-no").addEventListener("click", () => { asking(false); ask.focus(); });
   $("#dash-cancel-yes").addEventListener("click", () => {
-    saveAccount({ ...state, member: null, stamped: false, skipped: "", ratings: {} });
+    saveAccount({ ...state, member: null, skipped: "", ratings: {} });
     show("guest");
     $("#dash-title").textContent = "Your account";
     $("#dash-plan").textContent = "Your subscription is canceled.";

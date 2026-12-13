@@ -1,9 +1,9 @@
 // The account behind sign-up and account.html. It lives in this browser's localStorage, with no server.
 // Only what the account page shows is kept: name, plan, billing, town and state. Never the street or email.
-//   { member: {name, plan, billing, town, state, firstBox} | null, gifts: [{to, plan, town, state, firstBox}], stamped, skipped, ratings }
+//   { member: {name, plan, billing, town, state, firstBox} | null, gifts: [{to, plan, town, state, firstBox}], skipped, ratings }
 // firstBox and skipped are months, like "2027-04"; skipped is "" when nothing is skipped.
 const KEY = "marlowby-account";
-const EMPTY = () => ({ member: null, gifts: [], stamped: false, skipped: "", ratings: {} });
+const EMPTY = () => ({ member: null, gifts: [], skipped: "", ratings: {} });
 let memory = EMPTY();
 
 const parse = (text) => {
